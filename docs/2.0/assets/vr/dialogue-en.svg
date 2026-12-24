@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="800" height="522" viewBox="0 0 800 522" role="img" aria-labelledby="title desc">
+  <title id="title">NPC dialogue lifecycle</title>
+  <desc id="desc">NPC logic accepts or rejects the request. Vosk transcribes speech and NPC logic supplies reply text through LLMSpeak.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#567084"/></marker>
+    <marker id="input" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#175b91"/></marker>
+    <marker id="output" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#066961"/></marker>
+    <marker id="event" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#664793"/></marker>
+  </defs>
+  <rect width="800" height="522" fill="#fbfcfd" rx="14"/>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="26" y="38" font-size="25" font-weight="700" fill="#172f45" text-anchor="start">NPC dialogue lifecycle</text>
+    <rect x="20" y="59" width="208" height="65" rx="10" fill="#eaf2fb" stroke="#a1bfd9" stroke-width="1.5"/>
+    <text x="124" y="88.5" font-size="19" font-weight="650" fill="#172f45" text-anchor="middle">BP_VRCharacter</text>
+    <text x="124" y="111.5" font-size="15" font-weight="400" fill="#405c71" text-anchor="middle">Player / speech bubble</text>
+    <rect x="288" y="59" width="200" height="65" rx="10" fill="#e4f5f1" stroke="#89bdb2" stroke-width="1.5"/>
+    <text x="388" y="88.5" font-size="19" font-weight="650" fill="#172f45" text-anchor="middle">Vosk</text>
+    <text x="388" y="111.5" font-size="15" font-weight="400" fill="#405c71" text-anchor="middle">Local transcription</text>
+    <rect x="553" y="59" width="227" height="65" rx="10" fill="#f2edf8" stroke="#bfadd7" stroke-width="1.5"/>
+    <text x="666.5" y="88.5" font-size="19" font-weight="650" fill="#172f45" text-anchor="middle">BP_NPC</text>
+    <text x="666.5" y="111.5" font-size="15" font-weight="400" fill="#405c71" text-anchor="middle">Decision / reply hooks</text>
+    <path d="M124 126 V508" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+    <path d="M388 126 V141 M388 274 V377" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+    <path d="M667 126 V508" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+    <path d="M124 168 H667" fill="none" stroke="#175b91" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#input)"/>
+    <text x="395.5" y="159" font-size="16" font-weight="600" fill="#175b91" text-anchor="middle">Dialogue request · user_interrupt</text>
+    <path d="M667 218 H124" fill="none" stroke="#664793" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#event)"/>
+    <text x="395.5" y="209" font-size="16" font-weight="600" fill="#664793" text-anchor="middle">Acceptance opens CallActive</text>
+    <rect x="152" y="234" width="486" height="34" rx="7" fill="#f2edf8" stroke="#bfadd7" stroke-width="1.5"/>
+    <text x="395" y="257" font-size="15" font-weight="500" fill="#664793" text-anchor="middle">DecisionReject ends the request and clears the selection</text>
+    <path d="M124 317 H388" fill="none" stroke="#175b91" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#input)"/>
+    <text x="256" y="308" font-size="16" font-weight="600" fill="#175b91" text-anchor="middle">Speech capture · Listening</text>
+    <path d="M388 364 H124" fill="none" stroke="#066961" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#output)"/>
+    <text x="256" y="355" font-size="16" font-weight="600" fill="#066961" text-anchor="middle">Final transcript</text>
+    <path d="M124 412 H667" fill="none" stroke="#175b91" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#input)"/>
+    <text x="395.5" y="403" font-size="16" font-weight="600" fill="#175b91" text-anchor="middle">Send user_message and await reply</text>
+    <path d="M667 458 H124" fill="none" stroke="#664793" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#event)"/>
+    <text x="395.5" y="449" font-size="16" font-weight="600" fill="#664793" text-anchor="middle">LLMSpeak(text) → ReplyTyping</text>
+    <path d="M124 502 H667" fill="none" stroke="#175b91" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#input)"/>
+    <text x="395.5" y="493" font-size="16" font-weight="600" fill="#175b91" text-anchor="middle">Session cleanup · dialog_end</text>
+  </g>
+</svg>

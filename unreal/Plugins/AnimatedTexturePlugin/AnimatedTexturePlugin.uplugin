@@ -1,0 +1,39 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.5.0",
+	"FriendlyName": "AnimatedTexturePlugin",
+	"Description": "Import Animated GIF as a new AnimtedTexture asset type",
+	"Category": "Rendering",
+	"CreatedBy": "Neil Fang",
+	"CreatedByURL": "https://github.com/neil3d/UAnimatedTexture5",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": true,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "AnimatedTexture",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"WhitelistPlatforms": [
+				"Mac",
+				"Win64",
+				"Linux"
+			]
+		},
+		{
+			"Name": "AnimatedTextureEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default",
+			"WhitelistPlatforms": [
+				"Mac",
+				"Win64",
+				"Linux"
+			]
+		}
+	]
+}

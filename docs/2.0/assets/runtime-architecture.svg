@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="655" viewBox="0 0 1200 655" role="img" aria-labelledby="title desc">
+  <title id="title">Embodied social simulation runtime and data flows</title>
+  <desc id="desc">The decision loop sends prompts to the language model and receives proposed actions. It queries Unreal and submits validated actions through the TongSIM SDK and gRPC. Unreal returns observations and action status. Dialogue coordination sends replies and display snapshots to Unreal's interaction module and receives VR events. The interaction module connects to the participant's avatar. Python saves and reloads local snapshots. Unreal's town checkpoint API samples and restores supported world state.</desc>
+  <defs>
+    <marker id="neutral-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#557087"/></marker>
+    <marker id="request-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#225e9d"/></marker>
+    <marker id="feedback-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#176b53"/></marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #18344a; }
+      .title { font-size: 28px; font-weight: 700; }
+      .section { font-size: 23px; font-weight: 700; }
+      .module-title { font-size: 20px; font-weight: 700; }
+      .body { font-size: 17px; fill: #385469; }
+      .label { font-size: 17px; font-weight: 600; fill: #385469; }
+      .runtime { fill: #e7effb; stroke: #b2c7e2; }
+      .world { fill: #e7f4ef; stroke: #a4c9b8; }
+      .external { fill: #f0eafb; stroke: #c6b7df; }
+      .arrow { fill: none; stroke: #557087; stroke-width: 2; marker-end: url(#neutral-arrow); }
+      .request { fill: none; stroke: #225e9d; stroke-width: 2.5; marker-end: url(#request-arrow); }
+      .feedback { fill: none; stroke: #176b53; stroke-width: 2.5; marker-end: url(#feedback-arrow); }
+      .request-label { fill: #225e9d; }
+      .feedback-label { fill: #176b53; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="655" rx="16" fill="#f6f9fc"/>
+  <text x="32" y="43" class="title">Embodied social simulation · Runtime architecture</text>
+
+  <g aria-label="Language model service and decision requests">
+    <rect x="32" y="68" width="340" height="74" rx="12" class="external"/>
+    <text x="52" y="99" class="module-title">Language model service</text>
+    <text x="52" y="124" class="body">Action selection and dialogue</text>
+    <path d="M202 235 V142" class="arrow"/>
+    <text x="189" y="170" text-anchor="end" class="label">Decision prompt</text>
+    <path d="M342 142 V235" class="arrow"/>
+    <text x="330" y="170" text-anchor="end" class="label">Proposed action</text>
+  </g>
+
+  <text x="32" y="215" class="section">Python runtime</text>
+  <text x="600" y="196" text-anchor="middle" class="section">TongSIM SDK · gRPC</text>
+  <text x="600" y="220" text-anchor="middle" class="body">HRIAPI / TongSimProtoHRI</text>
+  <text x="828" y="215" class="section">Unreal simulation</text>
+
+  <g aria-label="Decision loop and world actions">
+    <rect x="32" y="235" width="340" height="123" rx="12" class="runtime"/>
+    <text x="52" y="267" class="module-title">Decision loop</text>
+    <text x="52" y="294" class="body">Observe, validate, and dispatch</text>
+    <text x="52" y="320" class="body">Poll movement and timed actions</text>
+    <text x="52" y="343" class="body">Profiles, map, and recent history</text>
+
+    <rect x="828" y="235" width="340" height="123" rx="12" class="world"/>
+    <text x="848" y="267" class="module-title">World actions and state</text>
+    <text x="848" y="294" class="body">Navigation, venue rules, and economy</text>
+    <text x="848" y="320" class="body">Simulation clock and entity state</text>
+    <text x="848" y="343" class="body">Town checkpoints · sample / restore</text>
+
+    <text x="600" y="262" text-anchor="middle" class="label request-label">State queries and action requests</text>
+    <path d="M372 276 H828" class="request"/>
+    <path d="M828 312 H372" class="feedback"/>
+    <text x="600" y="338" text-anchor="middle" class="label feedback-label">Observations and action status</text>
+  </g>
+
+  <g aria-label="Dialogue coordination and Unreal interaction">
+    <rect x="32" y="387" width="340" height="103" rx="12" class="runtime"/>
+    <text x="52" y="420" class="module-title">Dialogue coordination</text>
+    <text x="52" y="447" class="body">Message delivery and VR sessions</text>
+
+    <rect x="828" y="387" width="340" height="103" rx="12" class="world"/>
+    <text x="848" y="420" class="module-title">VR avatar and Chats</text>
+    <text x="848" y="447" class="body">Input, dialogue, and presentation</text>
+
+    <text x="600" y="409" text-anchor="middle" class="label request-label">Dialogue replies and display snapshots</text>
+    <path d="M372 423 H828" class="request"/>
+    <path d="M828 456 H372" class="feedback"/>
+    <text x="600" y="480" text-anchor="middle" class="label feedback-label">Session events and speech transcripts</text>
+  </g>
+
+  <g aria-label="Runtime context and local snapshot">
+    <rect x="32" y="553" width="340" height="74" rx="12" class="runtime"/>
+    <text x="52" y="584" class="module-title">Runtime persistence</text>
+    <text x="52" y="609" class="body">Saves and restores run state</text>
+
+    <rect x="502" y="553" width="296" height="74" rx="12" class="runtime"/>
+    <text x="520" y="584" class="module-title">Local run snapshot</text>
+    <text x="520" y="609" class="body">Selected entity state and clock</text>
+
+    <text x="437" y="568" text-anchor="middle" class="label">Save</text>
+    <path d="M372 579 H502" class="arrow"/>
+    <path d="M502 602 H372" class="arrow"/>
+    <text x="437" y="623" text-anchor="middle" class="label">Reload</text>
+  </g>
+
+  <g aria-label="VR participant and avatar">
+    <path d="M884 553 V490" class="arrow"/>
+    <text x="896" y="509" class="label">Tracking and speech</text>
+    <path d="M1136 490 V553" class="arrow"/>
+    <text x="1124" y="537" text-anchor="end" class="label">Scene and dialogue replies</text>
+
+    <rect x="828" y="553" width="340" height="74" rx="12" class="external"/>
+    <text x="848" y="584" class="module-title">VR participant</text>
+    <text x="848" y="609" class="body">OpenXR headset and controllers</text>
+  </g>
+</svg>

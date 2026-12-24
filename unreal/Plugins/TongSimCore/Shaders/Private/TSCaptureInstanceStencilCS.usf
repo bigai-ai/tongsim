@@ -1,0 +1,44 @@
+// TongSim Capture instance segmentation from CustomStencil.
+#include "/Engine/Private/Common.ush"
+#include "/Engine/Private/SceneTexturesCommon.ush"
+#include "/Engine/Private/SceneTextureParameters.ush"
+
+RWTexture2D<float4> OutInstance;
+
+int2 OutputSize;
+int2 ViewRectMin;
+uint bUseDepthConsistencyCheck;
+float DepthToleranceCm;
+float RelativeDepthTolerance;
+
+[numthreads(8, 8, 1)]
+void MainCS(uint3 DTid : SV_DispatchThreadID)
+{
+	uint2 Pixel = DTid.xy;
+	if (Pixel.x >= OutputSize.x || Pixel.y >= OutputSize.y)
+	{
+		return;
+	}
+
+	uint2 ScenePixel = Pixel + ViewRectMin;
+	uint StencilId = CalcSceneCustomStencil(ScenePixel);
+
+	if (bUseDepthConsistencyCheck != 0 && StencilId != 0)
+	{
+		float SceneDeviceZ = SceneTexturesStruct.SceneDepthTexture.Load(int3(ScenePixel, 0)).r;
+		float CustomDeviceZ = SceneTexturesStruct.CustomDepthTexture.Load(int3(ScenePixel, 0)).r;
+		float SceneDepth = ConvertFromDeviceZ(SceneDeviceZ);
+		float CustomDepth = ConvertFromDeviceZ(CustomDeviceZ);
+		float DepthTolerance = max(DepthToleranceCm, SceneDepth * RelativeDepthTolerance);
+		if (abs(CustomDepth - SceneDepth) > DepthTolerance)
+		{
+			StencilId = 0;
+		}
+	}
+
+	float R = float(StencilId & 0xff) / 255.0f;
+	float G = float((StencilId >> 8) & 0xff) / 255.0f;
+	float B = float((StencilId >> 16) & 0xff) / 255.0f;
+
+	OutInstance[Pixel] = float4(R, G, B, 1.0f);
+}

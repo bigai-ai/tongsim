@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="800" height="529" viewBox="0 0 800 529" role="img" aria-labelledby="title desc">
+  <title id="title">BP_VRCharacter interaction routing</title>
+  <desc id="desc">BP_CoreHriGM spawns the avatar locally in standalone mode or on the server in multiplayer. TongSimVRPlayerController registers input mappings on the user's device. Tracking and input drive the avatar and its interactions.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#567084"/></marker>
+    <marker id="input" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#175b91"/></marker>
+    <marker id="output" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#066961"/></marker>
+    <marker id="event" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#664793"/></marker>
+  </defs>
+  <rect width="800" height="529" fill="#fbfcfd" rx="14"/>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="26" y="38" font-size="25" font-weight="700" fill="#172f45" text-anchor="start">BP_VRCharacter interaction routing</text>
+    <rect x="24" y="73" width="251" height="68" rx="10" fill="#e4f5f1" stroke="#89bdb2" stroke-width="1.5"/>
+    <text x="149.5" y="94" font-size="17" font-weight="650" fill="#172f45" text-anchor="middle">Camera</text>
+    <text x="149.5" y="114" font-size="15" fill="#405c71" text-anchor="middle">Left Motion Controller</text>
+    <text x="149.5" y="132" font-size="15" fill="#405c71" text-anchor="middle">Right Motion Controller</text>
+    <rect x="24" y="163" width="251" height="68" rx="10" fill="#e4f5f1" stroke="#89bdb2" stroke-width="1.5"/>
+    <text x="149.5" y="194" font-size="17" font-weight="650" fill="#172f45" text-anchor="middle">TongSimVRPlayerController</text>
+    <text x="149.5" y="217" font-size="15" font-weight="400" fill="#405c71" text-anchor="middle">IMC_VRInputContext</text>
+    <rect x="24" y="292" width="251" height="81" rx="10" fill="#eaf2fb" stroke="#a1bfd9" stroke-width="1.5"/>
+    <text x="149" y="326" font-size="22" font-weight="700" fill="#172f45" text-anchor="middle">BP_VRCharacter</text>
+    <text x="149" y="351" font-size="14" font-weight="400" fill="#405c71" text-anchor="middle">ATongSimVRCharacterAgent</text>
+    <path d="M24 108 H13 V331 H22" fill="none" stroke="#175b91" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#input)"/>
+    <path d="M149 231 V290" fill="none" stroke="#175b91" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#input)"/>
+    <rect x="24" y="422" width="251" height="68" rx="10" fill="#f2edf8" stroke="#bfadd7" stroke-width="1.5"/>
+    <text x="149.5" y="452" font-size="19" font-weight="650" fill="#172f45" text-anchor="middle">BP_CoreHriGM</text>
+    <text x="149.5" y="475" font-size="15" fill="#405c71" text-anchor="middle">Selects and spawns the Pawn</text>
+    <path d="M149 421 V375" fill="none" stroke="#664793" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#event)"/>
+    <path d="M275 332 H322 M322 101 V465" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M322 101 H350" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="352" y="64" width="423" height="81" rx="10" fill="#ffffff" stroke="#b9cbd5" stroke-width="1.5"/>
+    <text x="369" y="88" font-size="19" font-weight="650" fill="#175b91" text-anchor="start">Avatar pose</text>
+    <text x="369" y="111" font-size="15" font-weight="550" fill="#172f45" text-anchor="start">ABP_VRCharacter · CR_VRCharacter</text>
+    <text x="369" y="132" font-size="15" font-weight="400" fill="#405c71" text-anchor="start">Tracking replicated to remote Pawns</text>
+    <path d="M322 192 H350" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="352" y="155" width="423" height="81" rx="10" fill="#ffffff" stroke="#b9cbd5" stroke-width="1.5"/>
+    <text x="369" y="179" font-size="19" font-weight="650" fill="#175b91" text-anchor="start">Locomotion and grip</text>
+    <text x="369" y="202" font-size="15" font-weight="550" fill="#172f45" text-anchor="start">CharacterMovement · VRExpansionPlugin</text>
+    <text x="369" y="223" font-size="15" font-weight="400" fill="#405c71" text-anchor="start">GripObjectServer · DropObjectServer</text>
+    <path d="M322 283 H350" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="352" y="246" width="423" height="81" rx="10" fill="#ffffff" stroke="#b9cbd5" stroke-width="1.5"/>
+    <text x="369" y="270" font-size="19" font-weight="650" fill="#175b91" text-anchor="start">NPC dialogue</text>
+    <text x="369" y="293" font-size="15" font-weight="550" fill="#172f45" text-anchor="start">UVoskComponent · Local Vosk server</text>
+    <text x="369" y="314" font-size="15" font-weight="400" fill="#405c71" text-anchor="start">RequestFinalResult → OnFinalResultReceived</text>
+    <path d="M322 374 H350" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="352" y="337" width="423" height="81" rx="10" fill="#ffffff" stroke="#b9cbd5" stroke-width="1.5"/>
+    <text x="369" y="361" font-size="19" font-weight="650" fill="#175b91" text-anchor="start">Venue actions</text>
+    <text x="369" y="384" font-size="15" font-weight="550" fill="#172f45" text-anchor="start">WBP_Root · TongSimVenueAgent</text>
+    <text x="369" y="405" font-size="15" font-weight="400" fill="#405c71" text-anchor="start">OnVenueInteractionResultReceived</text>
+    <path d="M322 465 H350" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="352" y="428" width="423" height="81" rx="10" fill="#ffffff" stroke="#b9cbd5" stroke-width="1.5"/>
+    <text x="369" y="452" font-size="19" font-weight="650" fill="#175b91" text-anchor="start">Resident profile</text>
+    <text x="369" y="475" font-size="15" font-weight="550" fill="#172f45" text-anchor="start">ATongSimVRCharacterAgent</text>
+    <text x="369" y="496" font-size="15" font-weight="400" fill="#405c71" text-anchor="start">Job · EducationLevel · AbilityProfile</text>
+  </g>
+</svg>

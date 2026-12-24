@@ -1,0 +1,152 @@
+/* Mark the current page or the last section clicked in the sidebar. */
+.md-sidebar {
+  --ts-nav-heading: #182230;
+  --ts-nav-text: #4b5868;
+  --ts-nav-active: #426b17;
+  --ts-nav-scroll-thumb: #9ca3af;
+  --ts-nav-scroll-hover: #687280;
+}
+
+[data-md-color-scheme="slate"] .md-sidebar {
+  --ts-nav-heading: #f4f6fa;
+  --ts-nav-text: #b6becb;
+  --ts-nav-active: #a6d763;
+  --ts-nav-scroll-thumb: #697285;
+  --ts-nav-scroll-hover: #a0a9b8;
+}
+
+.md-sidebar--primary .md-nav__link {
+  color: var(--ts-nav-text);
+}
+
+.md-sidebar--primary :where(.md-nav--primary > .md-nav__list > .md-nav__item) > .md-nav__link,
+.md-sidebar--primary .md-nav__item--section > .md-nav__link[for]:not(.ts-nav-selected) {
+  color: var(--ts-nav-heading);
+  font-weight: 700;
+}
+
+.md-sidebar--primary .md-nav__link:is(.ts-nav-selected, :where(.md-sidebar--primary:not(.ts-nav-has-selection) .md-nav__link--active)) {
+  color: var(--ts-nav-active);
+  border-inline-start: 0.15rem solid currentColor;
+  padding-inline-start: 0.4rem;
+  font-weight: 650;
+}
+
+.md-sidebar--primary.ts-nav-has-selection .md-nav__link--active:not(:hover, :focus-visible) {
+  color: var(--ts-nav-text);
+}
+
+.md-sidebar--primary .md-nav__link:is(:hover, :focus-visible),
+.md-sidebar--secondary .md-nav__link:is(:hover, :focus-visible, .md-nav__link--active) {
+  color: var(--ts-nav-active);
+}
+
+.md-sidebar--primary .md-nav__link .md-nav__icon {
+  color: var(--md-default-fg-color--light);
+}
+
+.md-sidebar .md-sidebar__scrollwrap {
+  scrollbar-color: var(--ts-nav-scroll-thumb) transparent;
+}
+
+.md-sidebar .md-sidebar__scrollwrap:is(:hover, :focus-within) {
+  scrollbar-color: var(--ts-nav-scroll-hover) transparent;
+}
+
+.md-sidebar .md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
+  background-color: var(--ts-nav-scroll-thumb);
+}
+
+.md-sidebar .md-sidebar__scrollwrap:is(:hover, :focus-within)::-webkit-scrollbar-thumb {
+  background-color: var(--ts-nav-scroll-hover);
+}
+
+@media screen and (min-width: 76.25em) {
+  /* Align the documentation shell near the left edge on wide screens. */
+  .md-header__inner.md-grid,
+  .md-main__inner.md-grid,
+  .md-footer__inner.md-grid {
+    margin-inline: clamp(0.6rem, 1.5vw, 1.5rem) auto;
+    max-width: 82rem;
+  }
+
+  .md-main__inner.md-grid {
+    margin-block-start: 0.35rem;
+  }
+
+  .md-sidebar {
+    padding-block-start: 0.35rem;
+  }
+
+  .md-sidebar--primary {
+    width: 10.75rem;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    border-inline-end: 1px solid var(--md-default-fg-color--lightest);
+  }
+
+  .md-nav--primary > .md-nav__title[for="__drawer"] {
+    display: none;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section:first-child {
+    margin-block-start: 0;
+  }
+
+  .md-content__inner {
+    padding-block-start: 0.25rem;
+  }
+
+  .md-content__inner::before {
+    height: 0;
+  }
+
+  .md-content__inner h1 {
+    margin-block-end: 0.55em;
+  }
+
+  .md-content__inner :is(h2, h3) {
+    margin-block-start: 1.2em;
+  }
+
+  .md-content__inner h1 + h2 {
+    margin-block-start: 0.55em;
+  }
+
+  .md-sidebar--primary .md-nav__item--section {
+    margin-block: 0.75em;
+  }
+
+  .md-sidebar--primary .md-nav__link {
+    margin-block-start: 0.42em;
+  }
+
+  .md-nav--primary .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__link {
+    font-size: 0.66rem;
+  }
+
+  .md-nav--primary .md-nav[data-md-level="2"] > .md-nav__list > .md-nav__item > .md-nav__link {
+    font-size: 0.62rem;
+  }
+
+  /* Material aligns expanded section children flush with the heading by default. */
+  .md-sidebar--primary .md-nav__item--section > .md-nav {
+    margin-inline-start: 0;
+    padding-inline-start: 0.3rem;
+  }
+
+  .md-sidebar--primary .md-nav__link:is(.ts-nav-selected, :where(.md-sidebar--primary:not(.ts-nav-has-selection) .md-nav__link--active)) {
+    position: relative;
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  .md-sidebar--primary .md-nav__link:is(.ts-nav-selected, :where(.md-sidebar--primary:not(.ts-nav-has-selection) .md-nav__link--active))::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -0.45rem;
+    border-inline-start: 0.15rem solid currentColor;
+    content: "";
+  }
+}

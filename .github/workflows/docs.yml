@@ -1,0 +1,113 @@
+name: Docs 2.0
+
+on:
+  push:
+    branches: [feat/human_agent_hybrid]
+    paths:
+      - .github/workflows/docs.yml
+      - docs/**
+      - mkdocs.yml
+      - mkdocs-1.0.yml
+      - scripts/build_docs.py
+      - scripts/docs_hooks.py
+      - pyproject.toml
+      - uv.lock
+      - src/**
+  pull_request:
+    paths:
+      - .github/workflows/docs.yml
+      - docs/**
+      - mkdocs.yml
+      - mkdocs-1.0.yml
+      - scripts/build_docs.py
+      - scripts/docs_hooks.py
+      - pyproject.toml
+      - uv.lock
+      - src/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Read original site source from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: .cache/main-docs
+          lfs: true
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Sync original site dependencies
+        working-directory: .cache/main-docs
+        run: uv sync --all-groups
+
+      # Build main exactly as its existing workflow does, without editing it.
+      # This creates the root site before adding the versioned directories.
+      - name: Build original site from unchanged main
+        working-directory: .cache/main-docs
+        run: uv run mkdocs build --site-dir "$GITHUB_WORKSPACE/public"
+
+      - name: Record original site files
+        run: |
+          test -f public/index.html
+          find public -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/tongsim-main-site.sha256"
+
+      - name: Sync versioned documentation dependencies
+        run: uv sync --all-groups
+
+      # Do not use build_docs.py here: it redirects the root to 2.0.
+      - name: Build versioned documentation
+        run: |
+          uv run mkdocs build --strict -f mkdocs.yml --site-dir public/2.0
+          uv run mkdocs build --strict -f mkdocs-1.0.yml --site-dir public/1.0
+
+      - name: Verify original site files are preserved
+        run: |
+          sha256sum --check --quiet "$RUNNER_TEMP/tongsim-main-site.sha256"
+          test -f public/2.0/index.html
+          test -f public/1.0/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/feat/human_agent_hybrid'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

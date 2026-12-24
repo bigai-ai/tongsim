@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="800" height="465" viewBox="0 0 800 465" role="img" aria-labelledby="title desc">
+  <title id="title">Venue requests and settlement</title>
+  <desc id="desc">The venue accepts or rejects the request. Work and rest settle at expiry. Consumption charges on acceptance and becomes eligible for settlement after 600 simulation seconds.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#567084"/></marker>
+    <marker id="input" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#175b91"/></marker>
+    <marker id="output" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#066961"/></marker>
+    <marker id="event" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#664793"/></marker>
+  </defs>
+  <rect width="800" height="465" fill="#fbfcfd" rx="14"/>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="26" y="38" font-size="25" font-weight="700" fill="#172f45" text-anchor="start">Venue requests and settlement</text>
+    <rect x="23" y="68" width="300" height="85" rx="10" fill="#eaf2fb" stroke="#a1bfd9" stroke-width="1.5"/>
+    <text x="173" y="107.5" font-size="19" font-weight="650" fill="#172f45" text-anchor="middle">Player and venue menu</text>
+    <text x="173" y="130.5" font-size="15" font-weight="400" fill="#405c71" text-anchor="middle">BP_VRCharacter · WBP_Root</text>
+    <rect x="488" y="68" width="289" height="85" rx="10" fill="#f2edf8" stroke="#bfadd7" stroke-width="1.5"/>
+    <text x="632.5" y="107.5" font-size="19" font-weight="650" fill="#172f45" text-anchor="middle">Venue</text>
+    <text x="632.5" y="130.5" font-size="15" font-weight="400" fill="#405c71" text-anchor="middle">ATongSimVenueAgent</text>
+    <path d="M324 93 H486" fill="none" stroke="#175b91" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#input)"/>
+    <text x="405" y="83" font-size="15" font-weight="600" fill="#175b91" text-anchor="middle">Request action</text>
+    <path d="M488 136 H326" fill="none" stroke="#066961" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#output)"/>
+    <text x="405" y="159" font-size="15" font-weight="600" fill="#066961" text-anchor="middle">Result + message</text>
+    <text x="27" y="199" font-size="16" font-weight="550" fill="#405c71" text-anchor="start">Rejected → menu shows the reason</text>
+    <path d="M635 153 V212" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="23" y="215" width="754" height="49" rx="10" fill="#f2f6f9" stroke="#d0dce4" stroke-width="1.5"/>
+    <text x="400" y="245" font-size="19" font-weight="650" fill="#172f45" text-anchor="middle">After acceptance, simulation time drives the action</text>
+    <path d="M143 265 V290" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="23" y="292" width="240" height="153" rx="10" fill="#ffffff" stroke="#b9cbd5" stroke-width="1.5"/>
+    <text x="143" y="327" font-size="23" font-weight="700" fill="#175b91" text-anchor="middle">Work</text>
+    <text x="143" y="361" font-size="16" font-weight="500" fill="#172f45" text-anchor="middle">Claim a matching work point</text>
+    <text x="143" y="390" font-size="16" font-weight="500" fill="#172f45" text-anchor="middle">Accrue pay and stat changes</text>
+    <text x="143" y="419" font-size="15" font-weight="500" fill="#405c71" text-anchor="middle">Settle and release at expiry</text>
+    <path d="M400 265 V290" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="280" y="292" width="240" height="153" rx="10" fill="#ffffff" stroke="#b9cbd5" stroke-width="1.5"/>
+    <text x="400" y="327" font-size="23" font-weight="700" fill="#175b91" text-anchor="middle">Consume</text>
+    <text x="400" y="361" font-size="16" font-weight="500" fill="#172f45" text-anchor="middle">Charge and reserve stock</text>
+    <text x="400" y="390" font-size="16" font-weight="500" fill="#172f45" text-anchor="middle">Wait 600 simulation seconds</text>
+    <text x="400" y="419" font-size="15" font-weight="500" fill="#405c71" text-anchor="middle">Demand eligible for settlement</text>
+    <path d="M657 265 V290" fill="none" stroke="#567084" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="537" y="292" width="240" height="153" rx="10" fill="#ffffff" stroke="#b9cbd5" stroke-width="1.5"/>
+    <text x="657" y="327" font-size="23" font-weight="700" fill="#175b91" text-anchor="middle">Rest</text>
+    <text x="657" y="361" font-size="16" font-weight="500" fill="#172f45" text-anchor="middle">Natural decay continues</text>
+    <text x="657" y="390" font-size="16" font-weight="500" fill="#172f45" text-anchor="middle">Rest can offset losses</text>
+    <text x="657" y="419" font-size="15" font-weight="500" fill="#405c71" text-anchor="middle">Apply effects and fees at end</text>
+  </g>
+</svg>

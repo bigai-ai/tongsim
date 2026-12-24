@@ -1,0 +1,226 @@
+site_name: TongSIM
+site_description: TongSIM AI Simulation Platform (UE 5.6)
+site_url: https://bigai-ai.github.io/tongsim/2.0/
+repo_url: https://github.com/bigai-ai/tongsim
+repo_name: bigai-ai/tongsim
+docs_dir: docs/2.0
+site_dir: public/2.0
+hooks:
+  - scripts/docs_hooks.py
+copyright: Copyright &copy; 2025 BIGAI
+
+theme:
+  name: material
+  custom_dir: docs/overrides
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: red
+      accent: pink
+      toggle:
+        icon: material/lightbulb-outline
+        name: "Switch to dark mode"
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: pink
+      toggle:
+        icon: material/lightbulb
+        name: "Switch to system preference"
+  features:
+    - content.tabs.link
+    - content.code.annotate
+    - content.code.copy
+    - navigation.path
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - search.suggest
+    - toc.follow
+  font:
+    text: Roboto
+    code: Roboto Mono
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+extra:
+  docs_version: "2.0"
+  social:
+    - icon: fontawesome/solid/house
+      link: https://tongsim-platform.github.io/tongsim
+      name: Homepage
+    - icon: fontawesome/solid/book
+      link: https://bigai-ai.github.io/tongsim/
+      name: Documentation
+    - icon: simple/huggingface
+      link: https://huggingface.co/datasets/bigai/TongSIM-Asset
+      name: TongSIM-Asset (Hugging Face)
+    - icon: fontawesome/brands/github
+      link: https://github.com/bigai-ai/tongsim
+      name: GitHub
+
+extra_css:
+  - extra/terminal.css
+  - extra/tweaks.css
+  - extra/lang-toggle.css
+  - extra/navigation.css
+  - extra/versions.css
+
+extra_javascript:
+  - extra/navigation.js
+  - extra/versions.js
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      title: Page contents
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      pygments_lang_class: true
+  - pymdownx.extra
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
+  - autorefs:
+      resolve_closest: true
+  - mkdocstrings:
+      default_handler: python
+      handlers:
+        python:
+          paths: ["src"]
+          options:
+            members_order: source
+            separate_signature: true
+            filters: ["!^_"]
+            docstring_options:
+              ignore_init_summary: true
+            merge_init_into_class: false
+            show_signature_annotations: true
+            signature_crossrefs: true
+            group_by_category: true
+            show_source: true
+            show_root_heading: true
+            show_docstring_modules: false
+  - i18n:
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: zh
+          name: 简体中文
+          build: true
+          nav_translations:
+            TongSIM: 通界
+            Overview: 概览
+            Environment Setup: 环境配置
+            First Simulation: 首个仿真任务
+            How TongSIM Works: TongSIM 工作原理
+            Quickstart: 快速开始
+            Installation: 安装
+            Release Notes: 发布说明
+            Examples: 示例
+            Single-agent RL Navigation: 单智能体强化学习导航
+            Multi-agent RL Cooperation: 多智能体强化学习协作
+            Embodied Social Simulation: 具身社会生存
+            Task Overview: 任务概览
+            Quick Start: 快速开始
+            Training: 策略训练
+            Run the Baseline Policy: 运行基线策略
+            VR Integration: VR接入
+            Guides: 指南
+            Scene and Runtime Configuration: 场景与运行配置
+            VR Avatar Development: VR Avatar开发
+            Asset & Scene Pipeline: 资产与场景流程
+            Multi-level System: 多关卡系统
+            Voxel Perception Pipeline: 体素感知流程
+            TongSIM Capture: TongSIM 图像采集
+            ControlRig Procedural Animation: ControlRig 程序化动画
+            Public gRPC Services: 公开 gRPC 服务
+            UE Packaging & Deployment: UE 打包与部署
+            Architecture: 架构
+            System Overview: 系统架构概览
+            Unreal Server: Unreal 服务端
+            Python Client: Python 客户端
+            Data Flow: 数据流与同步
+            API Documentation: API 文档
+            Platform SDK: 平台 SDK
+            Runtime: 运行时
+            Math Types: 数学类型
+            gRPC Connection: gRPC 连接
+            Core Control: 基础控制
+            Capture: 图像采集
+            Voxel: 体素感知
+            Autonomous Social Entities: 自主社会本体
+            Functional Places and Economy: 功能场所与经济
+            Dialogue and VR Interaction: 对话与 VR 交互
+            Simulation State: 仿真状态
+
+nav:
+  - TongSIM:
+      - Overview: index.md
+      - Architecture:
+          - System Overview: architecture/platform_overview.md
+          - Unreal Server: architecture/server.md
+          - Python Client: architecture/client.md
+          - Data Flow: architecture/data_flow.md
+          - Embodied Social Simulation: architecture/human_interaction.md
+      - How TongSIM Works: quickstart/client_server.md
+      - Release Notes: release_notes.md
+  - Quickstart:
+      - Installation: quickstart/install.md
+      - Environment Setup: quickstart/environment.md
+      - First Simulation: quickstart/first_simulation.md
+  - Examples:
+      - Single-agent RL Navigation:
+          - Task Overview: tutorial/single_agent_nav/task_overview.md
+          - Quick Start: tutorial/single_agent_nav/quick_start.md
+          - Training: tutorial/single_agent_nav/training.md
+      - Multi-agent RL Cooperation:
+          - Task Overview: tutorial/multi_agent_coop/task_overview.md
+          - Quick Start: tutorial/multi_agent_coop/quick_start.md
+          - Training: tutorial/multi_agent_coop/training.md
+      - Embodied Social Simulation:
+          - Task Overview: tutorial/resident_agents/task_overview.md
+          - Quick Start: quickstart/residents.md
+          - Scene and Runtime Configuration: guides/human_interaction.md
+          - Run the Baseline Policy: tutorial/resident_agents/baseline.md
+          - VR Integration: tutorial/resident_agents/vr.md
+  - Guides:
+      - Asset & Scene Pipeline: guides/asset_pipeline.md
+      - Multi-level System: guides/multilevel.md
+      - Voxel Perception Pipeline: guides/voxel_perception.md
+      - TongSIM Capture: guides/capture.md
+      - ControlRig Procedural Animation: guides/procedural_animation.md
+      - Public gRPC Services: guides/public_grpc.md
+      - UE Packaging & Deployment: guides/ue_packaging.md
+      - VR Avatar Development: guides/vr.md
+  - API Documentation:
+      - Overview: api/index.md
+      - Platform SDK:
+          - Runtime: api/runtime.md
+          - Math Types: api/math.md
+          - gRPC Connection: api/grpc.md
+          - Core Control: api/demorl.md
+          - Arena: api/arena.md
+          - Capture: api/capture.md
+          - Voxel: api/voxel.md
+      - Embodied Social Simulation:
+          - Overview: api/survival.md
+          - Autonomous Social Entities: api/survival_residents.md
+          - Functional Places and Economy: api/survival_venues.md
+          - Dialogue and VR Interaction: api/survival_dialogue.md
+          - Simulation State: api/survival_time.md

@@ -1,0 +1,17 @@
+{
+    "profiles":  "profiles.json",
+    "maps_dir":  "../assets/maps",
+    "grpc_endpoint":  "127.0.0.1:5726",
+    "resume": false,
+    "max_actions":  0,
+    "proactive_interval":  30.0,
+    "peer_cooldown":  180.0,
+    "llm":  {
+                "model":  "gpt-5.4",
+                "base_url":  "xx",
+                "temperature":  1.0,
+                "max_tokens":  1024,
+                "timeout":  60.0,
+                "api_key":  "xx"
+            }
+}

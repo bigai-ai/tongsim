@@ -1,0 +1,13 @@
+<details class="ts-version" data-version-selector>
+  <summary aria-label="{{ '文档版本：' if docs_language == 'zh' else 'Documentation version: ' }}{{ config.extra.docs_version }}">
+    <span>{{ config.extra.docs_version }}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg>
+  </summary>
+  <nav class="ts-version__menu" aria-label="{{ '选择文档版本' if docs_language == 'zh' else 'Select documentation version' }}">
+    {% for item in docs_version_links %}
+    <a href="{{ item.href }}" {% if item.current %}aria-current="page"{% endif %} data-same-page="{{ 'true' if item.same_page else 'false' }}">
+      <span>{{ item.version }}</span>
+    </a>
+    {% endfor %}
+  </nav>
+</details>

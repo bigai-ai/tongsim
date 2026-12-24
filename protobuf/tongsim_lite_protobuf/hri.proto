@@ -1,0 +1,632 @@
+syntax = "proto3";
+package tongsim_lite.hri;
+
+import "tongsim_lite_protobuf/common.proto";
+import "tongsim_lite_protobuf/object.proto";
+
+// message SetTargetRequest {
+//   tongsim_lite.object.ObjectId agent_id = 1;
+//   tongsim_lite.common.Vector3f tar_pos = 2;
+// }
+// message SetTargetResponse {
+//   bool success = 1; // 是否提交成功（无法获取控制台“输出文本”，仅标记是否投递成功）
+//   string message = 2; // 可用于回显命令或错误原因
+// }
+
+// UE5 接口所需的代理生成参数
+message AgentAbilityProfile {
+  int32 physical = 1;
+  int32 cognitive = 2;
+  int32 social = 3;
+  int32 service = 5;
+  int32 professional = 6;
+  int32 creativity = 7;
+  string skill = 8;
+}
+
+message AgentMotivationProfile {
+  float work_life_balance = 1;
+  float curiosity = 2;
+  float social_tendency = 3;
+  float prestige_motivation = 4;
+  float self_actualization = 5;
+  float social_contribution = 6;
+}
+
+message AgentSpawnRequest {
+  int32 agent_id = 1;
+  int32 type = 2;
+  int32 skin = 3;
+  string name = 4;
+  int32 group_id = 5;
+  tongsim_lite.common.Transform transform = 6;
+  float social_force_factor = 7;
+  float goal_force_factor = 8;
+  float obstacle_force_factor = 9;
+  float other_force_factor = 10;
+  bool sample_position = 11;
+  ExistenceState existence_state = 12;
+  string role = 13;
+  int32 education_level = 14;
+  AgentAbilityProfile ability_profile = 15;
+  string mbti = 16;
+  AgentMotivationProfile motivation_profile = 17;
+  string long_term_goal = 18;
+  bool autonomous_employment = 19;
+  HealthCarePolicy health_care = 20;
+  bool reuse_resident = 21;
+  ResidentDecayPolicy resident_decay = 22;
+}
+message ResidentDecayPolicy {
+  bool enabled = 1;
+  float energy_per_hour = 2;
+  float mood_per_hour = 3;
+  float wealth_per_hour = 4;
+  float moving_energy_per_hour = 5;
+  float moving_mood_per_hour = 6;
+  float depleted_health_per_hour = 7;
+  float unemployed_multiplier = 8;
+  int32 interval_sim_seconds = 9;
+}
+message HealthCarePolicy {
+  int32 patrol_delay_sim_seconds = 1;
+  int32 treatment_sim_seconds = 2;
+  float discharge_health = 3;
+  float witness_radius_cm = 4;
+  int32 aid_duration_sim_seconds = 5;
+  bool resident_aid_enabled = 6;
+}
+message HealthCareState {
+  int32 episode = 1;
+  string phase = 2; // active, awaiting_aid, in_care
+  int64 onset_at = 3;
+  int64 admitted_at = 4;
+  int64 recovered_at = 5;
+  int32 helper_id = 6; // -1 for institutional care
+  tongsim_lite.common.Vector3f onset_location = 7;
+  string care_site = 8;
+  int64 assisting_until = 9;
+  bool accompanied = 10;
+  bool getting_up = 11;
+}
+message RequestHealthAidRequest {
+  int32 helper_id = 1;
+  int32 patient_id = 2;
+  int32 episode = 3;
+  bool accompany = 4;
+}
+message RequestHealthAidResponse {
+  bool success = 1;
+}
+message AgentSpawnResponse {
+  bool success = 1; // 是否提交成功（无法获取控制台“输出文本”，仅标记是否投递成功）
+  string message = 2; // 可用于回显命令或错误原因
+  bool health_care_enabled = 3;
+  bool resident_environment_supported = 4;
+}
+
+message UpdateAgentGoalRequest {
+  int32 agent_id = 1;
+  tongsim_lite.common.Vector3f position = 2;
+  string reason_brief=3;
+}
+message UpdateAgentGoalReponse {
+  bool success = 1; // 是否提交成功（无法获取控制台“输出文本”，仅标记是否投递成功）
+  string message = 2; // 可用于回显命令或错误原因
+  string sim_time = 3;
+}
+
+message UpdateAgentLongTermGoalRequest {
+  int32 agent_id = 1;
+  string long_term_goal = 2;
+}
+
+message UpdateAgentLongTermGoalResponse {
+  bool success = 1;
+}
+
+message GetSimTimeRequest {
+  int32 place_hold = 1; //不用参数，占位使用
+}
+message GetSimTimeResponse {
+  string sim_time = 1; // 当前仿真时间，格式为 "YYYY-MM-DD 周几 HH:MM:SS"
+}
+//设置仿真时间暂停/启动接口
+message SetSimTimePauseRequest {
+  bool pause = 1; // true表示暂停，false表示启动
+  optional float time_scale = 2;
+}
+message SetSimTimePauseResponse {
+  bool success = 1; // 是否提交成功（无法获取控制台“输出文本”，仅标记是否投递成功）
+  string message = 2; // 可用于回显命令或错误原因
+  optional float time_scale = 3;
+}
+//设置仿真时间接口
+message SetSimTimeRequest {
+  int32 year = 1;
+  int32 month = 2;
+  int32 day = 3;
+  int32 hour = 4;
+  int32 minute = 5;
+  int32 second = 6;
+}
+message SetSimTimeResponse {
+  bool success = 1; // 是否提交成功（无法获取控制台“输出文本”，仅标记是否投递成功）
+  string message = 2; // 可用于回显命令或错误原因
+}
+
+//对话state
+message DialogState {
+  string type = 1; // 对话类型，如 "greeting", "question", "answer", "farewell" 等
+  string content = 2; // 对话内容
+  string sender_id = 3; // 发送者，如 "agent", "llm", "system" 等
+  string receiver_id = 4; // 接收者，如 "agent", "llm", "system" 等
+  string dialog_id=5; //此次event的id，防止重复处理
+  bool is_on_talking=6;
+}
+//获取agent 状态接口   location、score等
+message GetAgentStateRequest {
+  int32 agent_id = 1;
+  bool include_job_openings = 2;
+  bool include_venue_directory = 3;
+  bool include_service_venue = 4;
+}
+
+message DeleteAgentRequest {
+  int32 agent_id = 1;
+}
+
+message DeleteAgentResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ExistenceState {
+  float energy_value = 1;
+  float mood_value = 2;
+  float wealth_value = 3;
+  float health_value = 4;
+  float reputation_value = 5;
+}
+
+message GetAgentStateResponse {
+  bool success=1;
+  AgentState state = 2;
+}
+message GetAllAgentStateRequest {
+  int32 place_hold = 1; // 不用参数，占位使用
+  bool include_checkpoint = 2; // Additional venue state, only on explicit snapshot requests.
+}
+message ResidentJobOpening {
+  string venue_id = 1;
+  string job = 2;
+  float hourly_wage = 3;
+  int32 vacancies = 4;
+  bool is_open = 5;
+  string opening_hours = 6;
+  tongsim_lite.common.Vector3f location = 7;
+  bool can_start_shift = 8; // The resident already holds this job and can return for a shift.
+}
+message ResidentEmployment {
+  string venue_id = 1;
+  bool seeking_work = 2;
+  float decay_multiplier = 3;
+  repeated ResidentJobOpening job_openings = 4;
+  string job = 5; // Current occupation, empty while seeking work.
+  string venue_name = 6;
+}
+message VenueIdentity {
+  string id = 1;
+  string name = 2;
+}
+message PublicVenueService {
+  VenueIdentity venue = 1;
+  string product = 2;
+  string opening_hours = 3;
+  bool is_open = 4;
+  float unit_price = 5;
+  float energy = 6;
+  float mood = 7;
+  float health = 8;
+  tongsim_lite.common.Vector3f location = 9; // service-zone center, UE centimeters
+}
+message VenueDirectory {
+  repeated PublicVenueService services = 1;
+}
+message AgentState {
+  int32 agent_id = 1;
+  tongsim_lite.common.Vector3f location = 2;
+  ExistenceState existence_state = 3;
+  string sim_time = 4; //仿真时间
+  DialogState dialog_state = 5; //对话状态/事件
+  ResidentEmployment employment = 6;
+  VenueDirectory venue_directory = 7; // only in response to an explicit lookup
+  VenueIdentity service_venue = 8; // present but empty when outside all service zones
+  HealthCareState health_care = 9;
+  optional string long_term_goal = 10;
+}
+message GetAllAgentStateResponse {
+  bool success = 1;
+  repeated AgentState agent_states = 2;
+  optional string venue_checkpoint_json = 3;
+  optional float checkpoint_time_scale = 4;
+  bool checkpoint_has_unsettled_actions = 5;
+}
+
+// Apply persistent bindings after spawning residents into a fresh, paused world.
+message RestoreTownCheckpointRequest {
+  string venue_checkpoint_json = 1;
+  repeated AgentState residents = 2;
+}
+message RestoreTownCheckpointResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// agent area snapshot接口
+message AgentAreaSnapshotRequest {
+  int32 agent_id=1;
+  int32 max_bulletin_messages=2; // Legacy compatibility field; ignored by the current server.
+}
+message AgentAreaSnapshotResponse {
+  bool success=1;
+  string message=2;
+  map<string, bool> meta_state = 3;
+  VenueIdentity venue = 4;
+}
+
+
+// LLM->VR 发送msg
+message LLMSpeakRequest {
+  int32 agent_id = 1;
+  string text = 2;
+  string reason_brief=3;
+}
+message LLMSpeakResponse {
+  bool success = 1;
+  string message = 2;
+  string sim_time = 3;
+}
+
+// Display snapshots only; these messages do not deliver NPC dialogue.
+message NpcChatMessage {
+  string message_id = 1;
+  string content = 2;
+  string sim_time = 3;
+  uint64 sequence = 4;
+  bool outgoing = 5;
+}
+message NpcReputation {
+  optional uint32 score = 1; // No evidence starts at 100.
+  uint32 kept = 2;
+  uint32 missed = 3;
+  uint32 sources = 4;
+}
+message NpcChatConversation {
+  message RelationshipScores {
+    float trust = 1;
+    float affinity = 2;
+    float familiarity = 3;
+  }
+  string peer_id = 1;
+  string peer_name = 2;
+  repeated NpcChatMessage messages = 3;
+  // Total accepted sends and receives in this session, including pruned entries.
+  uint64 total_message_count = 4;
+  // A mutual friend may be present before the first message.
+  bool is_friend = 5;
+  // Index into the same character skins used by AgentSpawnRequest.
+  optional int32 peer_skin = 6;
+  // The observed resident's evaluation of this friend. Absent when unknown.
+  RelationshipScores relationship = 7;
+  // Testimony actually delivered to the observing resident about this peer.
+  NpcReputation heard_reputation = 8;
+}
+message NpcChatHistory {
+  repeated NpcChatConversation conversations = 1;
+  // Verified outcomes of the observed resident, for the spectator HUD.
+  NpcReputation resident_reputation = 2;
+}
+message UpdateNpcMessageDisplayRequest {
+  int32 agent_id = 1;
+  string send_text = 2;
+  string receive_text = 3;
+  // Presence distinguishes an empty snapshot from a legacy text-only update.
+  NpcChatHistory chat_history = 4;
+}
+message UpdateNpcMessageDisplayResponse {
+  bool success = 1;
+  string message = 2;
+}
+//LLM拒绝对话
+message LLMRejectRequest {
+  int32 agent_id = 1;
+  string text = 2;
+  string reason_brief=3;
+}
+message LLMRejectResponse {
+  bool success = 1;
+  string message = 2;
+  string sim_time = 3;
+}
+//LLM接受对话
+message LLMAcceptRequest {
+  int32 agent_id = 1;
+  string text = 2;
+  string reason_brief=3;
+}
+message LLMAcceptResponse {
+  bool success = 1;
+  string message = 2;
+  string sim_time = 3;
+}
+
+//停住
+message StopMoveRequest {
+  int32 agent_id=1;
+  float tolerence_time=2;
+}
+message StopMoveResponse {
+  bool success=1;
+  string message=2;
+  string sim_time = 3;
+}
+
+// stay
+message StayAndDoSomethingRequest {
+  int32 agent_id=1;
+  string action=2; // stay_and_do_something_tool
+  float continue_time=3; // Duration in simulation hours; the UE handler converts to seconds.
+  int32 quantity=4; //消费数量
+  string reason_brief=5;
+  string job=6; // 工作岗位，仅 action=work 时使用
+  string expected_venue_id=7; // reject a purchase if the resident is now at a different venue
+  optional float max_unit_price=8; // ceiling accepted by the resident, including a quoted price of zero
+}
+message StayAndDoSomethingResponse {
+  bool success=1;
+  string message=2;
+  string sim_time=3; //仿真时间
+}
+
+message LendMoneyToVRCharacterRequest {
+  int32 crowd_agent_id = 1;
+  int32 vr_character_agent_id = 2;
+  float amount = 3;
+}
+message LendMoneyToVRCharacterResponse {
+  bool success = 1;
+  string message = 2;
+  string sim_time = 3;
+}
+
+// 停止stay（做某事） ue侧未实现相关逻辑
+// message StopStayRequest {
+//   int32 agent_id=1;
+// }
+// message StopStayResponse {
+//   bool success=1;
+//   string message=2;
+//   float reward=3; // stay完成度奖励，范围[0,1] todo待完善为具体奖励值
+//   string sim_time=4; //仿真时间
+// }
+
+//agent主动发起对话接口
+// message RequestDialogRequest {
+//   int32 speaker_id=1;
+//   int32 receiver_id=2;
+//   string text=3;
+//   string reason_brief=4; //简要说明发起对话的原因
+// }
+// message RequestDialogResponse {
+//   bool success=1;
+//   string message=2;
+// }
+
+
+
+//发起
+message DlgRequestRequest {
+  int32 speaker_id=1;
+  int32 receiver_id=2;
+  string content=3;
+  string reason_brief=4; //简要说明说这句话的原因
+}
+message DlgRequestResponse {
+  bool success=1; //是否发送成功
+  string message=2; //成功/失败的原因(对方正在对话中)
+  string sim_time = 3;
+}
+
+//拒绝
+message DlgRejectRequest {
+  int32 speaker_id=1;
+  int32 receiver_id=2;
+  string content=3;
+  string reason_brief=4; //简要说明说这句话的原因
+}
+message DlgRejectResponse {
+  bool success=1; //是否发送成功
+  string message=2; //成功/失败的原因(对方正在对话中)
+  string sim_time = 3;
+}
+
+//接受
+message DlgAcceptRequest {
+  int32 speaker_id=1;
+  int32 receiver_id=2;
+  string content=3;
+  string reason_brief=4; //简要说明说这句话的原因
+}
+message DlgAcceptResponse {
+  bool success=1; //是否发送成功
+  string message=2; //成功/失败的原因(对方正在对话中)
+  string sim_time = 3;
+}
+
+//message
+message DlgMessageRequest {
+  int32 speaker_id=1;
+  int32 receiver_id=2;
+  string content=3;
+  string reason_brief=4; //简要说明说这句话的原因
+}
+message DlgMessageResponse {
+  bool success=1; //是否发送成功
+  string message=2; //成功/失败的原因(对方正在对话中)
+  string sim_time = 3;
+}
+
+//end
+message DlgEndRequest {
+  int32 speaker_id=1;
+  int32 receiver_id=2;
+  string content=3;
+  string reason_brief=4; //简要说明说这句话的原因
+}
+message DlgEndResponse {
+  bool success=1; //是否发送成功
+  string message=2; //成功/失败的原因(对方正在对话中)
+  string sim_time = 3;
+}
+
+message VenueDecision {
+  int32 target_employee_count = 1;
+  float target_wage = 2;
+  float target_price = 3;
+  string bulletin_content = 4;
+}
+
+message UpdateVenueDecisionRequest {
+  string venue_id = 1;
+  VenueDecision decision = 2;
+  string reason = 3;
+}
+
+message UpdateVenueDecisionResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message VenueEconomySnapshot {
+  float base_price = 1;
+  float effective_price = 2;
+  float wage = 3;
+  // While balance_is_fixed is true, this is the opening balance UE will apply.
+  float operating_balance = 4;
+  bool balance_is_fixed = 5;
+  float inventory = 6;
+  float last_demand = 7;
+  float last_sales = 8;
+  float last_cost = 9;
+  float unit_production_cost = 10;
+  float hourly_operating_cost = 11;
+  int32 employee_count = 12;
+  int32 employee_limit = 13;
+  int32 queued_requests = 14;
+  bool is_open = 15;
+  float rule_price = 16;
+  float rule_wage = 17;
+  float min_price = 18;
+  float max_price = 19;
+  float min_wage = 20;
+  float max_wage = 21;
+}
+
+message ApplyVenueEconomyDecisionRequest {
+  string venue_id = 1;
+  VenueDecision decision = 2;
+  string reason = 3;
+  float expected_base_price = 4;
+  float expected_wage = 5;
+  bool expected_fixed_balance = 6;
+}
+
+message StartVenuePromotionRequest {
+  string venue_id = 1;
+  string event_id = 2;
+  float discount_fraction = 3;
+  int64 starts_at = 4;
+  int64 expires_at = 5;
+}
+
+message StartVenuePromotionResponse {
+  bool success = 1;
+  string message = 2;
+  float effective_price = 3;
+}
+
+message SettleEconomicTransactionRequest {
+  string transaction_id = 1;
+  string kind = 2;
+  string venue_id = 3;
+  // Use -1 for a side without a resident, such as inventory damage.
+  int32 actor_id = 4;
+  int32 peer_id = 5;
+  double amount = 6;
+  int64 starts_at = 7;
+  int64 expires_at = 8;
+  float max_distance_cm = 9;
+}
+
+message SettleEconomicTransactionResponse {
+  bool success = 1;
+  string message = 2;
+  double confirmed_amount = 3;
+  int64 settled_at = 4;
+}
+
+message GetVenueDecisionPromptByIdRequest {
+  string venue_id = 1;
+  int32 max_bulletin_messages = 2; // Legacy compatibility field; ignored by the current server.
+  bool include_economy = 3;
+}
+
+message GetVenueDecisionPromptByIdResponse {
+  bool success = 1;
+  string message = 2;
+  string venue_id = 3;
+  string venue_name = 4;
+  string prompt = 5;
+  string venue_state_description = 6;
+  repeated string recent_bulletins = 7; // Legacy compatibility field; empty on the current server.
+  VenueEconomySnapshot economy = 8;
+}
+
+
+service HRIService {
+  //rpc SetTarget(SetTargetRequest) returns (SetTargetResponse);
+  rpc SpawnAgent(AgentSpawnRequest) returns (AgentSpawnResponse);
+  rpc RequestHealthAid(RequestHealthAidRequest) returns (RequestHealthAidResponse);
+  rpc DeleteAgent(DeleteAgentRequest) returns (DeleteAgentResponse);
+  rpc UpdateAgentGoal(UpdateAgentGoalRequest) returns (UpdateAgentGoalReponse);
+  rpc UpdateAgentLongTermGoal(UpdateAgentLongTermGoalRequest) returns (UpdateAgentLongTermGoalResponse);
+  rpc GetSimTime(GetSimTimeRequest) returns (GetSimTimeResponse);
+  rpc GetAgentState(GetAgentStateRequest) returns (GetAgentStateResponse);
+  rpc GetAllAgentState(GetAllAgentStateRequest) returns (GetAllAgentStateResponse);
+  rpc RestoreTownCheckpoint(RestoreTownCheckpointRequest) returns (RestoreTownCheckpointResponse);
+  rpc SetSimTime(SetSimTimeRequest) returns (SetSimTimeResponse);
+  rpc SetSimTimePause(SetSimTimePauseRequest) returns (SetSimTimePauseResponse);
+  rpc LLMSpeak(LLMSpeakRequest) returns (LLMSpeakResponse);
+  rpc UpdateNpcMessageDisplay(UpdateNpcMessageDisplayRequest) returns (UpdateNpcMessageDisplayResponse);
+  rpc LLMReject(LLMRejectRequest) returns (LLMRejectResponse);
+  rpc LLMAccept(LLMAcceptRequest) returns (LLMAcceptResponse);
+  rpc StopMove(StopMoveRequest) returns (StopMoveResponse);
+  rpc StayAndDoSomething(StayAndDoSomethingRequest) returns (StayAndDoSomethingResponse);
+  rpc LendMoneyToVRCharacter(LendMoneyToVRCharacterRequest) returns (LendMoneyToVRCharacterResponse);
+  //rpc StopStay(StopStayRequest) returns (StopStayResponse);
+  //rpc RequestDialog(RequestDialogRequest) returns (RequestDialogResponse);
+  rpc GetAgentAreaSnapshot(AgentAreaSnapshotRequest) returns (AgentAreaSnapshotResponse);
+
+  rpc DlgRequest(DlgRequestRequest) returns (DlgRequestResponse);
+  rpc DlgReject(DlgRejectRequest) returns (DlgRejectResponse);
+  rpc DlgAccept(DlgAcceptRequest) returns (DlgAcceptResponse);
+  rpc DlgMessage(DlgMessageRequest) returns (DlgMessageResponse);
+  rpc DlgEnd(DlgEndRequest) returns (DlgEndResponse);
+  rpc UpdateVenueDecision(UpdateVenueDecisionRequest) returns (UpdateVenueDecisionResponse);
+  rpc ApplyVenueEconomyDecision(ApplyVenueEconomyDecisionRequest) returns (UpdateVenueDecisionResponse);
+  rpc StartVenuePromotion(StartVenuePromotionRequest) returns (StartVenuePromotionResponse);
+  rpc SettleEconomicTransaction(SettleEconomicTransactionRequest) returns (SettleEconomicTransactionResponse);
+  rpc GetVenueDecisionPromptById(GetVenueDecisionPromptByIdRequest) returns (GetVenueDecisionPromptByIdResponse);
+
+}

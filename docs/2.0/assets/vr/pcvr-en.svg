@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="800" height="438" viewBox="0 0 800 438" role="img" aria-labelledby="title desc">
+  <title id="title">PICO 4 Ultra to Unreal Engine</title>
+  <desc id="desc">Headset and controller input reaches UE through PICO Connect and SteamVR. Rendered frames stream back to the headset.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#567084"/></marker>
+    <marker id="input" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#175b91"/></marker>
+    <marker id="output" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#066961"/></marker>
+    <marker id="event" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#664793"/></marker>
+  </defs>
+  <rect width="800" height="438" fill="#fbfcfd" rx="14"/>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="26" y="38" font-size="25" font-weight="700" fill="#172f45" text-anchor="start">PICO 4 Ultra to Unreal Engine</text>
+    <rect x="392" y="60" width="382" height="360" rx="14" fill="#f2f6f9" stroke="#d0dce4" stroke-width="1.5"/>
+    <text x="413" y="90" font-size="17" font-weight="650" fill="#405c71" text-anchor="start">Windows PC running the VR client</text>
+    <rect x="24" y="129" width="183" height="105" rx="10" fill="#e4f5f1" stroke="#89bdb2" stroke-width="1.5"/>
+    <text x="115" y="174" font-size="21" font-weight="650" fill="#172f45" text-anchor="middle">PICO 4 Ultra</text>
+    <text x="115" y="202" font-size="16" font-weight="400" fill="#405c71" text-anchor="middle">Headset + controllers</text>
+    <rect x="414" y="115" width="338" height="75" rx="10" fill="#e4f5f1" stroke="#89bdb2" stroke-width="1.5"/>
+    <text x="583" y="149.5" font-size="19" font-weight="650" fill="#172f45" text-anchor="middle">PICO Connect</text>
+    <text x="583" y="172.5" font-size="15" font-weight="400" fill="#405c71" text-anchor="middle">PC streaming service</text>
+    <path d="M207 154 H412" fill="none" stroke="#175b91" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#input)"/>
+    <text x="308" y="144" font-size="15" font-weight="500" fill="#175b91" text-anchor="middle">Head / hand poses, buttons</text>
+    <path d="M414 181 H209" fill="none" stroke="#066961" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#output)"/>
+    <text x="310" y="221" font-size="15" font-weight="500" fill="#066961" text-anchor="middle">Video and audio</text>
+    <text x="310" y="250" font-size="16" font-weight="650" fill="#405c71" text-anchor="middle">USB / Wi-Fi</text>
+    <rect x="414" y="225" width="338" height="70" rx="10" fill="#eaf2fb" stroke="#a1bfd9" stroke-width="1.5"/>
+    <text x="583" y="257" font-size="19" font-weight="650" fill="#172f45" text-anchor="middle">SteamVR</text>
+    <text x="583" y="280" font-size="15" font-weight="400" fill="#405c71" text-anchor="middle">Active OpenXR runtime</text>
+    <rect x="414" y="330" width="338" height="69" rx="10" fill="#eaf2fb" stroke="#a1bfd9" stroke-width="1.5"/>
+    <text x="583" y="361.5" font-size="19" font-weight="650" fill="#172f45" text-anchor="middle">Unreal Engine 5.6</text>
+    <text x="583" y="384.5" font-size="15" font-weight="400" fill="#405c71" text-anchor="middle">OpenXR plugin · BP_VRCharacter</text>
+    <path d="M553 190 V223" fill="none" stroke="#175b91" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#input)"/>
+    <path d="M611 225 V192" fill="none" stroke="#066961" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#output)"/>
+    <path d="M553 295 V328" fill="none" stroke="#175b91" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#input)"/>
+    <path d="M611 330 V297" fill="none" stroke="#066961" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#output)"/>
+  </g>
+</svg>

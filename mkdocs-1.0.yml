@@ -1,0 +1,81 @@
+INHERIT: mkdocs.yml
+docs_dir: docs/1.0
+site_dir: public/1.0
+site_url: https://bigai-ai.github.io/tongsim/1.0/
+
+extra:
+  docs_version: "1.0"
+
+extra_css:
+  - extra/terminal.css
+  - extra/tweaks.css
+  - extra/lang-toggle.css
+  - extra/navigation.css
+  - extra/versions.css
+  - extra/archive-api.css
+
+plugins:
+  - search
+  - i18n:
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: zh
+          name: 简体中文
+          build: true
+          nav_translations:
+            Home: 首页
+            Overview: 概览
+            Quickstart: 快速开始
+            Environment Setup: 环境配置
+            First Simulation: 首个仿真任务
+            How TongSIM Works: TongSIM 工作原理
+            Tutorial: 示例
+            Single-agent RL Navigation: 单智能体强化学习导航
+            Multi-agent RL Cooperation: 多智能体强化学习协作
+            Task Overview: 任务概览
+            Quick Start: 快速开始
+            Training: 策略训练
+            Guides: 指南
+            Architecture: 架构
+            API Documentation: API 文档
+
+nav:
+  - Home:
+      - Overview: index.md
+      - Quickstart:
+          - Environment Setup: quickstart/environment.md
+          - First Simulation: quickstart/first_simulation.md
+          - How TongSIM Works: quickstart/client_server.md
+  - Tutorial:
+    - Single-agent RL Navigation:
+      - Task Overview: tutorial/single_agent_nav/task_overview.md
+      - Quick Start: tutorial/single_agent_nav/quick_start.md
+      - Training: tutorial/single_agent_nav/training.md
+    - Multi-agent RL Cooperation:
+      - Task Overview: tutorial/multi_agent_coop/task_overview.md
+      - Quick Start: tutorial/multi_agent_coop/quick_start.md
+      - Training: tutorial/multi_agent_coop/training.md
+  - Guides:
+      - Asset & Scene Pipeline: guides/asset_pipeline.md
+      - Multi-level System: guides/multilevel.md
+      - Voxel Perception Pipeline: guides/voxel_perception.md
+      - TongSim Capture: guides/capture.md
+      - ControlRig Procedural Animation: guides/procedural_animation.md
+      - UE Packaging & Deployment: guides/ue_packaging.md
+  - Architecture:
+      - System Overview: architecture/platform_overview.md
+      - Unreal Server: architecture/server.md
+      - Python Client: architecture/client.md
+      - Data Flow: architecture/data_flow.md
+  - API Documentation:
+      - Overview: api/index.md
+      - Runtime: api/runtime.md
+      - Math Types: api/math.md
+      - gRPC Connection: api/grpc.md
+      - Core Control: api/demorl.md
+      - Arena: api/arena.md
+      - Capture: api/capture.md
+      - Voxel: api/voxel.md
