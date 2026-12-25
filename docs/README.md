@@ -55,6 +55,30 @@ previous hosted output.
 Shared header templates live in `docs/overrides/`, shared static assets in
 `docs/shared/`, and build hooks in `scripts/docs_hooks.py`.
 
+## 2.0 content layout
+
+The source directories follow the five navigation sections:
+
+| Navigation | Source | Content |
+| --- | --- | --- |
+| TongSIM | `index.md`, `overview/` | Homepage, architecture, platform concepts, and release notes |
+| Quickstart | `quickstart/` | Platform installation, environment setup, and first simulation |
+| Examples | `examples/` | Task descriptions, example setup, configuration, and walkthroughs |
+| Guides | `guides/` | Reusable platform features and development workflows |
+| API Documentation | `api/` | SDK and simulation API references |
+
+Paths in this table are relative to `docs/2.0/`. Keep the homepage at
+`docs/2.0/index.md` and shared images under `docs/2.0/assets/`.
+Each example's documentation belongs in its own `examples/<name>/` directory;
+the runnable Python examples remain in the repository's top-level `examples/`.
+Keep English and Chinese (`.zh.md`) pages together.
+
+`scripts/docs_hooks.py` preserves old 2.0 page URLs with redirects in both
+languages, including the former `tutorial/`, `architecture/`, resident
+quickstart, and resident configuration paths. Redirects preserve query strings
+and anchors. The version selector maps moved pages to their corresponding 1.0
+paths when available, or falls back to the selected version's homepage.
+
 ## Archived 1.0 APIs
 
 1.0 was restored from commit

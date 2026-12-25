@@ -4,7 +4,7 @@
 
 ## 运行条件与调用方式
 
-完整启动流程见[自主社会本体快速开始](../quickstart/residents.md)，配置见[使用指南](../guides/human_interaction.md)，策略修改见[教程](../tutorial/resident_agents/task_overview.md)，任务归属见[架构说明](../architecture/human_interaction.md)。
+完整启动流程见[居民生存示例快速开始](../examples/resident_agent_survival/quick_start.md)，配置见[使用指南](../examples/resident_agent_survival/configuration.md)，策略修改见[教程](../examples/resident_agent_survival/task_overview.md)，任务归属见[架构说明](../overview/architecture/human_interaction.md)。
 
 需要启动包含 `TongSimProtoHRI` 的 UE 服务和兼容城镇场景，并初始化居民、场所、仿真时间等管理器。经济接口还依赖场景中的经济系统配置。安装 Python SDK 本身不会启动 UE。
 

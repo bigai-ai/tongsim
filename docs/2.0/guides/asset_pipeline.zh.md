@@ -14,7 +14,7 @@
 TongSIM Lite 的 Unreal 工程资源（`unreal/Content/`）不在 Git 仓库中。
 
 !!! info "资产更新预告 — Coming soon"
-    TongSIM 2.0 地图等相关资产正在优化中，后续将上传更新至 Hugging Face，并在就绪后同步下载说明。资产发布状态请参阅[安装](../quickstart/install.md)；以下下载方式需等待配套的 Content 资源包发布后再使用。
+    TongSIM 2.0 地图及相关资产正在优化中，后续将在 Hugging Face 发布。资源就绪后，将在此补充下载说明。运行 `resident_agent_survival` 示例前，请在资源发布后下载并将其放入 `unreal/Content/`。资产发布状态请参阅[安装](../quickstart/install.md)；以下下载方式需等待资源发布后再使用。
 
 - :simple-huggingface: [Unreal Content 数据集](https://huggingface.co/datasets/bigai/tongsim-unreal-content)（TongSIM 2.0 资产更新 Coming soon）。
 

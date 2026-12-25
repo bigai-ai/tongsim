@@ -25,4 +25,4 @@
 ## 资产发布说明
 
 !!! info "资产更新预告 — Coming soon"
-    TongSIM 2.0 地图等相关资产正在优化中，后续将上传更新至 Hugging Face，并同步下载说明。运行城镇、居民与 VR 示例需要配套的 Content 资源包。资产发布状态请参阅[安装](quickstart/install.md)。
+    TongSIM 2.0 地图及相关资产正在优化中，后续将在 Hugging Face 发布。资源就绪后，将在此补充下载说明。运行 `resident_agent_survival` 示例前，请在资源发布后下载并将其放入 `unreal/Content/`。资产发布状态请参阅[安装](quickstart/install.md)。

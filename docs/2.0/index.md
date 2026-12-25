@@ -25,4 +25,4 @@ Traditional social simulations largely operate on 2D grids or through text-only 
 ## Asset Release Status
 
 !!! info "Assets — Coming soon"
-    TongSIM 2.0 maps and related assets are being optimized. Updated assets will be uploaded to Hugging Face, and download instructions will be updated when they are ready. Running the town, resident, and VR examples requires the matching Content bundle. See [Installation](quickstart/install.md) for asset release status.
+    TongSIM 2.0 maps and related assets are being optimized and will be released on Hugging Face. Download instructions will be added here when the assets are available. To run the `resident_agent_survival` example, download these assets once available and place them in `unreal/Content/`. See [Installation](quickstart/install.md) for asset release status.

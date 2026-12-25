@@ -2,7 +2,7 @@
 
 In VR, you join the simulation as a resident and share the same evolving environment with autonomous residents. You can talk to them, work, purchase goods and rest. Both local VR Preview and multiplayer sessions support these interactions.
 
-Complete step 1 of [Quick Start](../../quickstart/residents.md) to prepare the scene, Python environment and model service. Use the VR launch instructions below in place of step 2.
+Complete step 1 of [Quick Start](quick_start.md) to prepare the scene, Python environment and model service. Use the VR launch instructions below in place of step 2.
 
 ## Connect the headset
 
@@ -33,7 +33,7 @@ For a local session, start or restart Unreal Editor after SteamVR is ready. If y
 2. In the game mode's **Class Defaults**, set **Default Pawn Class** to `BP_VRCharacter`. Compile and save.
 3. Choose **Play → VR Preview**. Turn your head and raise both hands. The view and avatar should follow your movements.
 
-Keep the scene running. Follow [step 3 of Quick Start](../../quickstart/residents.md#3-configure-the-model-and-launch-the-autonomous-social-entities) to configure the model and launch residents 1, 2 and 3. Wait for `started` in the Python terminal before approaching a resident.
+Keep the scene running. Follow [step 3 of Quick Start](quick_start.md#3-configure-the-model-and-launch-the-autonomous-social-entities) to configure the model and launch residents 1, 2 and 3. Wait for `started` in the Python terminal before approaching a resident.
 
 ## Controls
 
@@ -77,7 +77,7 @@ If a resident has lent you money, end the conversation and point at the lender. 
 2. Select **Work**, **Consume** or **Rest**. Use the stick to choose a duration or quantity, then confirm with a trigger.
 3. Read the result on the panel. If the venue declines, the message explains why. If it accepts, movement and other interactions are disabled until the action ends. Press **X** to review the result. When the panel closes automatically, you can move and interact again.
 
-See [Scene and Runtime Configuration](../../guides/human_interaction.md#venue-actions-and-settlement) for eligibility, action effects and settlement.
+See [Scene and Runtime Configuration](configuration.md#venue-actions-and-settlement) for eligibility, action effects and settlement.
 
 When you finish, stop the Python process and end VR Preview.
 
@@ -99,7 +99,7 @@ $project = (Resolve-Path .\unreal\TongSim_Lite.uproject).Path
 UnrealEditor.exe $project "192.0.2.10:7777?clientmode=vr" -game -vr -clientmode=vr -log
 ```
 
-Check that the server's `[TongSim][HRI] Login:` entry for this connection shows `::VR`. On the server, launch the residents as described in [step 3 of Quick Start](../../quickstart/residents.md#3-configure-the-model-and-launch-the-autonomous-social-entities). Continue with [Controls](#controls) on the headset PC.
+Check that the server's `[TongSim][HRI] Login:` entry for this connection shows `::VR`. On the server, launch the residents as described in [step 3 of Quick Start](quick_start.md#3-configure-the-model-and-launch-the-autonomous-social-entities). Continue with [Controls](#controls) on the headset PC.
 
 ## Troubleshooting
 

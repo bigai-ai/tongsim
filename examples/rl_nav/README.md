@@ -9,7 +9,7 @@ This repository is a reinforcement learning codebase for evaluating **exploratio
 1. **Set up TongSIM**
 
    Follow the [TongSIM/Quickstart](../../docs/2.0/quickstart/environment.md) to install and configure the TongSIM simulator.
-   After installation, **verify** that the `demo_rl` example runs successfully.
+   After installation, **verify** that the `examples/quickstart_demo.py` example runs successfully.
 
 2. **Install `uv` (package & environment manager)**
 

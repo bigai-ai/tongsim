@@ -8,7 +8,7 @@
 
 1. **设置TongSIM**
 
-   参考[TongSIM/Quickstart](../../quickstart/overview.md)，安装并配置TongSIM仿真环境，确认能够成功运行 `examples/quickstart_demo.py` 后，执行以下步骤。
+   参考[TongSIM/Quickstart](../../docs/2.0/quickstart/environment.zh.md)，安装并配置TongSIM仿真环境，确认能够成功运行 `examples/quickstart_demo.py` 后，执行以下步骤。
 
 2. **安装 `uv` (依赖管理)**
 

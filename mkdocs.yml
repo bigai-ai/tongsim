@@ -136,6 +136,7 @@ plugins:
             Single-agent RL Navigation: 单智能体强化学习导航
             Multi-agent RL Cooperation: 多智能体强化学习协作
             Embodied Social Simulation: 具身社会生存
+            Resident Agent Survival: 居民生存
             Task Overview: 任务概览
             Quick Start: 快速开始
             Training: 策略训练
@@ -173,32 +174,32 @@ nav:
   - TongSIM:
       - Overview: index.md
       - Architecture:
-          - System Overview: architecture/platform_overview.md
-          - Unreal Server: architecture/server.md
-          - Python Client: architecture/client.md
-          - Data Flow: architecture/data_flow.md
-          - Embodied Social Simulation: architecture/human_interaction.md
-      - How TongSIM Works: quickstart/client_server.md
-      - Release Notes: release_notes.md
+          - System Overview: overview/architecture/platform_overview.md
+          - Unreal Server: overview/architecture/server.md
+          - Python Client: overview/architecture/client.md
+          - Data Flow: overview/architecture/data_flow.md
+          - Embodied Social Simulation: overview/architecture/human_interaction.md
+      - How TongSIM Works: overview/client_server.md
+      - Release Notes: overview/release_notes.md
   - Quickstart:
       - Installation: quickstart/install.md
       - Environment Setup: quickstart/environment.md
       - First Simulation: quickstart/first_simulation.md
   - Examples:
       - Single-agent RL Navigation:
-          - Task Overview: tutorial/single_agent_nav/task_overview.md
-          - Quick Start: tutorial/single_agent_nav/quick_start.md
-          - Training: tutorial/single_agent_nav/training.md
+          - Task Overview: examples/single_agent_nav/task_overview.md
+          - Quick Start: examples/single_agent_nav/quick_start.md
+          - Training: examples/single_agent_nav/training.md
       - Multi-agent RL Cooperation:
-          - Task Overview: tutorial/multi_agent_coop/task_overview.md
-          - Quick Start: tutorial/multi_agent_coop/quick_start.md
-          - Training: tutorial/multi_agent_coop/training.md
-      - Embodied Social Simulation:
-          - Task Overview: tutorial/resident_agents/task_overview.md
-          - Quick Start: quickstart/residents.md
-          - Scene and Runtime Configuration: guides/human_interaction.md
-          - Run the Baseline Policy: tutorial/resident_agents/baseline.md
-          - VR Integration: tutorial/resident_agents/vr.md
+          - Task Overview: examples/multi_agent_coop/task_overview.md
+          - Quick Start: examples/multi_agent_coop/quick_start.md
+          - Training: examples/multi_agent_coop/training.md
+      - Resident Agent Survival:
+          - Task Overview: examples/resident_agent_survival/task_overview.md
+          - Quick Start: examples/resident_agent_survival/quick_start.md
+          - Scene and Runtime Configuration: examples/resident_agent_survival/configuration.md
+          - Run the Baseline Policy: examples/resident_agent_survival/baseline.md
+          - VR Integration: examples/resident_agent_survival/vr.md
   - Guides:
       - Asset & Scene Pipeline: guides/asset_pipeline.md
       - Multi-level System: guides/multilevel.md

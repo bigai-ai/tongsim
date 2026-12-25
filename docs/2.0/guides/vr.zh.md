@@ -1,6 +1,6 @@
 # :material-virtual-reality: VR Avatar开发
 
-`BP_VRCharacter` 是具身社会仿真中的 VR 角色蓝图。它继承自 `ATongSimVRCharacterAgent`，将头显和手柄的追踪数据、Enhanced Input 输入事件与居民交互接口连接起来。设备连接、启动命令和操作示例见 [VR接入](../tutorial/resident_agents/vr.md)。
+`BP_VRCharacter` 是具身社会仿真中的 VR 角色蓝图。它继承自 `ATongSimVRCharacterAgent`，将头显和手柄的追踪数据、Enhanced Input 输入事件与居民交互接口连接起来。设备连接、启动命令和操作示例见 [VR接入](../examples/resident_agent_survival/vr.md)。
 
 ---
 
@@ -87,4 +87,4 @@
 
 ### 修改默认职业 {#occupation}
 
-在 **BP_VRCharacter → Class Defaults → Agent Properties → Profile** 中修改 `Job`，默认值为 `FruitSeller`。按 `examples/survival/configs/area_label.json` 中目标场所的 `roles` 设置 **Education Level** 和 **Ability Profile**。录用条件与结算方式见[场所规则](human_interaction.md#venue-actions-and-settlement)。
+在 **BP_VRCharacter → Class Defaults → Agent Properties → Profile** 中修改 `Job`，默认值为 `FruitSeller`。按 `examples/survival/configs/area_label.json` 中目标场所的 `roles` 设置 **Education Level** 和 **Ability Profile**。录用条件与结算方式见[场所规则](../examples/resident_agent_survival/configuration.md#venue-actions-and-settlement)。

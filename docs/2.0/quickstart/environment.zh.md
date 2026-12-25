@@ -19,14 +19,14 @@
     - Visual Studio `2022`（建议勾选工作负载）：
         - **使用 C++ 的桌面开发**
         - **使用 C++ 的游戏开发**
-    - Python `>= 3.12`
+    - Python `>=3.12,<3.14`
     - Git
     - （可选）NVIDIA 驱动 / CUDA（仅在你的流程需要时）
 
 === ":material-linux: Ubuntu 22.04"
 
     - Unreal Engine `5.6`（Linux 安装方式差异较大，请参考 Epic 官方文档）
-    - Python `>= 3.12`
+    - Python `>=3.12,<3.14`
     - Git
 
 !!! warning ":material-alert: 路径命名规范"
@@ -84,7 +84,7 @@
 ## :material-monitor: 构建并运行 Unreal 工程
 
 !!! info "资产更新预告 — Coming soon"
-    TongSIM 2.0 地图等相关资产正在优化中，后续将上传更新至 Hugging Face。现在可先准备开发环境；运行提供的场景需要等待配套的 Content 资源包发布。
+    TongSIM 2.0 地图及相关资产正在优化中，后续将在 Hugging Face 发布。资源就绪后，将在此补充下载说明。运行 `resident_agent_survival` 示例前，请在资源发布后下载并将其放入 `unreal/Content/`。现在可先准备开发环境。
 
 1. 使用 **Unreal Engine 5.6** 打开 `unreal/TongSim_Lite.uproject`。
 2. 若弹出提示，请允许 Unreal **生成工程文件**并**编译模块**。
@@ -105,9 +105,11 @@
 
 ---
 
-运行具身社会生存示例时，请参照[启动仿真场景](residents.md#2-start-the-town)选择 HRI 地图、设置 GameMode 并启动桌面观察。
+运行具身社会生存示例时，请参照[启动仿真场景](../examples/resident_agent_survival/quick_start.md#2-start-the-town)选择 HRI 地图、设置 GameMode 并启动桌面观察。
 
 ## :material-language-python: 配置 Python SDK
+
+在仓库根目录执行以下命令。SDK 使用本地生成的 Python Protobuf 绑定，生成目录为 `src/tongsim_lite_protobuf/`。首次检出源码后，必须先生成绑定，再导入 SDK 或运行示例；仅执行可编辑安装不会自动生成绑定。
 
 === ":material-flash: 方案 A：uv（推荐）"
 
@@ -140,13 +142,13 @@
     ```
 
 !!! note ":material-information-outline: Python 版本要求"
-    TongSIM Lite 需要 Python `>= 3.12`（见 `pyproject.toml`）。
+    TongSIM Lite 需要 Python `>=3.12,<3.14`（见 `pyproject.toml`）。
 
 ---
 
-## :material-file-code-outline: （可选）重新生成 protobuf 代码
+## :material-file-code-outline: 重新生成 protobuf 代码
 
-仅在 `.proto` 发生变更或生成文件缺失时需要执行：
+上面的配置命令已包含首次使用时必须执行的生成步骤。之后，若 `.proto` 发生变更或生成文件缺失，请重新执行同一脚本：
 
 ```powershell
 uv run python scripts/generate_pb2.py
@@ -190,4 +192,4 @@ uv run python scripts/generate_pb2.py
 
 ---
 
-**下一步：** [首个仿真任务](first_simulation.zh.md) · [工作原理概览](client_server.zh.md)
+**下一步：** [首个仿真任务](first_simulation.zh.md) · [工作原理概览](../overview/client_server.zh.md)

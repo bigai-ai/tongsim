@@ -1685,6 +1685,7 @@ dependencies = [
     { name = "grpcio" },
     { name = "grpcio-tools" },
     { name = "huggingface-hub" },
+    { name = "numpy" },
     { name = "protobuf" },
     { name = "pyglm" },
 ]
@@ -1715,7 +1716,6 @@ rl-nav = [
     { name = "tensorboard" },
 ]
 survival = [
-    { name = "numpy" },
     { name = "pillow" },
     { name = "pydantic" },
 ]
@@ -1725,6 +1725,7 @@ requires-dist = [
     { name = "grpcio", specifier = ">=1.74.0" },
     { name = "grpcio-tools", specifier = "==1.74.0" },
     { name = "huggingface-hub", specifier = ">=1.2.3" },
+    { name = "numpy", specifier = ">=1.26" },
     { name = "protobuf", specifier = ">=6.31.1,<7" },
     { name = "pyglm", specifier = ">=2.8.1" },
 ]
@@ -1755,7 +1756,6 @@ rl-nav = [
     { name = "tensorboard", specifier = ">=2.20.0" },
 ]
 survival = [
-    { name = "numpy", specifier = ">=1.26" },
     { name = "pillow", specifier = ">=10" },
     { name = "pydantic", specifier = ">=2" },
 ]

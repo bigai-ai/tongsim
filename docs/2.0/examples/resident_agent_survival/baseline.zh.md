@@ -1,6 +1,6 @@
 # 运行基线策略
 
-先完成[快速开始](../../quickstart/residents.md)，沿用其中的模型环境变量，并保持 UE 场景处于 Play。以下命令均从仓库根目录执行。
+先完成[快速开始](quick_start.md)，沿用其中的模型环境变量，并保持 UE 场景处于 Play。以下命令均从仓库根目录执行。
 
 ## 启动居民 {#prepare-experiment}
 
@@ -30,4 +30,4 @@ uv run --group survival python examples/survival/scripts/run_survival.py --confi
 
 提示词只能改变决策偏好，实际服务条件与数值结算由 UE 场景决定。现有提示词中“休息不恢复数值”是策略假设；场所休息的实际效果由 UE 配置与自然衰减共同决定。
 
-居民角色配置、场所及续跑选项见[场景与运行配置](../../guides/human_interaction.md)；动作接口见[自主社会本体 API](../../api/survival_residents.md)。
+居民角色配置、场所及续跑选项见[场景与运行配置](configuration.md)；动作接口见[自主社会本体 API](../../api/survival_residents.md)。

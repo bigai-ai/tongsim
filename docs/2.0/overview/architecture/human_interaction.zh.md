@@ -2,7 +2,7 @@
 
 Python 通过 TongSIM SDK 协调自主社会本体的决策与对话。Unreal Engine 维护并推进共享场景，包括本体状态、功能场所、经济系统和仿真时钟。
 
-![具身社会生存运行架构，展示动作指令、场景反馈、VR 参与及两种状态恢复方式](../assets/runtime-architecture.svg)
+![具身社会生存运行架构，展示动作指令、场景反馈、VR 参与及两种状态恢复方式](../../assets/runtime-architecture.svg)
 
 ## 组件与职责
 
@@ -20,7 +20,11 @@ Python 通过 TongSIM SDK 协调自主社会本体的决策与对话。Unreal En
 
 模型请求在线程中执行，避免阻塞 Python 事件循环。各本体共享一个 TongSIM 连接，gRPC 调用由 SDK 的独立事件循环处理。
 
-本体之间的对话由 Python 进程内消息总线投递，并记录在对话日志中。VR 事件通过仿真接口从 Unreal 传到 Python。VR 对话请求会中断当前自主动作，拒绝请求或会话结束后恢复规划。还款由 Unreal 结算，Python 记录结算事件。
+本体之间的对话由 Python 进程内消息总线投递，并记录在对话日志中；该消息总线不连接不同的 Python 进程。NPC 消息可以在移动或工作期间处理，不会中断具身动作。
+
+VR 事件通过仿真接口从 Unreal 传到 Python。VR 对话请求会停止当前具身动作，并暂停新的生存决策和 NPC 消息发送，直到请求被拒绝或会话结束。借款意图仅针对刚结束的已接受会话评估，下发前再次检查可用资金。还款由 Unreal 结算，Python 只记录结果，不会重复转账。
+
+当所有居民的自主动作循环结束后，运行器会取消后台任务、注销消息收件箱、停止具身活动、关闭日志并释放 SDK 连接。
 
 ## 状态归属与持久化
 
@@ -31,4 +35,4 @@ Python 通过 TongSIM SDK 协调自主社会本体的决策与对话。Unreal En
 | 本地运行快照 | Python 运行程序恢复受支持的本体状态和仿真时钟。未完成的工作和休息可按剩余仿真时长重新下发。 |
 | 城镇检查点 | 通过 SDK 显式采集本体与场所状态，并在兼容场景中恢复受支持的状态绑定。 |
 
-[场景与运行配置](../guides/human_interaction.md) · [仿真状态 API](../api/survival_time.md) · [平台数据流](data_flow.md)
+[场景与运行配置](../../examples/resident_agent_survival/configuration.md) · [仿真状态 API](../../api/survival_time.md) · [平台数据流](data_flow.md)

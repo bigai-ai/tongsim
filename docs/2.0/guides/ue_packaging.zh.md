@@ -72,4 +72,4 @@ with TongSim("YOUR_SERVER_IP:5726") as ts:
 
 ---
 
-**下一步：** [系统架构概览](../architecture/platform_overview.md)
+**下一步：** [系统架构概览](../overview/architecture/platform_overview.md)

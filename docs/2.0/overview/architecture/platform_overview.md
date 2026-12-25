@@ -75,4 +75,4 @@ Some operations take multiple frames (for example, level streaming or long movem
 - Learn how requests execute: [Data Flow](data_flow.md)
 - Understand the UE side: [Unreal Server](server.md)
 - Understand the SDK side: [Python Client](client.md)
-- Browse available APIs: [API Documentation](../api/index.md)
+- Browse available APIs: [API Documentation](../../api/index.md)

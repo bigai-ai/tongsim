@@ -4,7 +4,7 @@ Thanks for your interest in contributing to TongSIM.
 
 ## Development setup (Python SDK)
 
-- Python: 3.12+
+- Python: `>=3.12,<3.14`
 - Recommended: [`uv`](https://docs.astral.sh/uv/)
 
 ```powershell
@@ -20,6 +20,11 @@ uv run ruff format
 ```
 
 ## Protobuf (gRPC) code generation
+
+After the first source checkout, generate the Python bindings before importing
+the SDK or running examples. Repeat this step after changing `.proto` files or
+when generated bindings are missing. Editable installation does not generate
+these files automatically.
 
 ```powershell
 uv run python scripts/generate_pb2.py

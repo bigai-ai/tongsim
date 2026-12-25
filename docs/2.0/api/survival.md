@@ -4,7 +4,7 @@
 
 ## Requirements and invocation
 
-For a complete first run, see [Autonomous Social Entities Quick Start](../quickstart/residents.md). Configuration is covered in the [usage guide](../guides/human_interaction.md), policy changes in the [tutorial](../tutorial/resident_agents/task_overview.md), and task ownership in [architecture](../architecture/human_interaction.md).
+For a complete first run, see [Resident Agent Survival Quick Start](../examples/resident_agent_survival/quick_start.md). Configuration is covered in the [usage guide](../examples/resident_agent_survival/configuration.md), policy changes in the [tutorial](../examples/resident_agent_survival/task_overview.md), and task ownership in [architecture](../overview/architecture/human_interaction.md).
 
 Run a UE server with `TongSimProtoHRI` and a compatible town scene with resident, venue, and simulation-time managers initialized. Economic operations also depend on the scene's economy configuration. Installing the Python SDK does not start UE.
 

@@ -2,10 +2,10 @@
 
 ## 1. Prepare scene assets and the model service
 
-Open Windows PowerShell at the repository root. Verify the town assets in [Installation](install.md). Follow [Environment Setup](environment.md) to install gRPC dependencies, build Unreal, and configure the Python SDK. Have an OpenAI-compatible model service ready with its model name, base URL, and credentials if required.
+Open Windows PowerShell at the repository root. Verify the town assets in [Installation](../../quickstart/install.md). Follow [Environment Setup](../../quickstart/environment.md) to install gRPC dependencies, build Unreal, and configure the Python SDK. Have an OpenAI-compatible model service ready with its model name, base URL, and credentials if required.
 
 !!! info "Assets — Coming soon"
-    TongSIM 2.0 maps and related assets are being optimized and will be uploaded to Hugging Face. This quickstart requires the matching town Content bundle. See [Installation](install.md) for asset release status before starting the scene.
+    TongSIM 2.0 maps and related assets are being optimized and will be released on Hugging Face. Download instructions will be added here when the assets are available. To run the `resident_agent_survival` example, download these assets once available and place them in `unreal/Content/`. See [Installation](../../quickstart/install.md) for asset release status before starting the scene.
 
 Run `uv sync --group survival` from the repository root and confirm that **TongSimHRI**, **TongSimGrpc**, **TongSimCore**, and **Model View ViewModel** are enabled in Unreal Editor.
 
@@ -16,7 +16,7 @@ Run `uv sync --group survival` from the repository root and confirm that **TongS
 3. In the game mode Blueprint's **Class Defaults**, set **Default Pawn Class** to **None** for desktop observation. Compile and save.
 4. Choose **Selected Viewport** in the toolbar's **Play** menu. Click the green **Play** button or press **Alt+P** to start Play In Editor (PIE) in the active level editor viewport. Keep the PIE session running while you launch the Python example. Allow Unreal Editor through the firewall if Windows asks.
 
-For VR Preview or multiplayer, follow the [VR startup instructions](../tutorial/resident_agents/vr.md). For venue and model settings, see [Scene and Runtime Configuration](../guides/human_interaction.md).
+For VR Preview or multiplayer, follow the [VR startup instructions](vr.md). For venue and model settings, see [Scene and Runtime Configuration](configuration.md).
 
 The local gRPC endpoint is `127.0.0.1:5726`.
 
@@ -76,10 +76,10 @@ Enable `--resume` and reuse the same `--output-dir` to continue. With resume dis
 | --- | --- |
 | Map or widget check returns `False` | Install the complete matching HRI Content; compiling cannot create these assets |
 | Visual Studio generation command is missing | Associate the project with UE 5.6 using **Switch Unreal Engine version**, then generate again |
-| Build reports missing gRPC tools or libraries | Install the gRPC dependencies in [Environment Setup](environment.md) before rebuilding |
+| Build reports missing gRPC tools or libraries | Install the gRPC dependencies in [Environment Setup](../../quickstart/environment.md) before rebuilding |
 | No connection or timeout | Keep UE in Play; verify the endpoint and firewall |
 | `llm_error` or HTTP 401/404 | Correct the key, model name, and service base URL |
 | Timed action does not complete quickly | Check the successful 60× clock response and that UE is still running |
 | Shortcuts do nothing | Click the game viewport and use a non-VR Play session |
 
-To see how the decision prompt affects resident behavior, [run the baseline policy](../tutorial/resident_agents/baseline.md).
+To see how the decision prompt affects resident behavior, [run the baseline policy](baseline.md).

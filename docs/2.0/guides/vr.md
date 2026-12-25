@@ -1,6 +1,6 @@
 # :material-virtual-reality: VR Avatar Development
 
-`BP_VRCharacter` is the VR Pawn for embodied social simulation. It combines tracked motion and Enhanced Input with the resident interfaces inherited from `ATongSimVRCharacterAgent`. For headset setup, launch commands and an interactive walkthrough, see [VR Integration](../tutorial/resident_agents/vr.md).
+`BP_VRCharacter` is the VR Pawn for embodied social simulation. It combines tracked motion and Enhanced Input with the resident interfaces inherited from `ATongSimVRCharacterAgent`. For headset setup, launch commands and an interactive walkthrough, see [VR Integration](../examples/resident_agent_survival/vr.md).
 
 ---
 
@@ -87,4 +87,4 @@ Bind the result delegate before submitting the request. Standalone play can retu
 
 ### Change the default occupation {#occupation}
 
-`Job` defaults to `FruitSeller`. Change it in **BP_VRCharacter → Class Defaults → Agent Properties → Profile**. Set **Education Level** and **Ability Profile** to match the venue’s `roles` entry in `examples/survival/configs/area_label.json`. See [venue rules](human_interaction.md#venue-actions-and-settlement) for eligibility and settlement.
+`Job` defaults to `FruitSeller`. Change it in **BP_VRCharacter → Class Defaults → Agent Properties → Profile**. Set **Education Level** and **Ability Profile** to match the venue’s `roles` entry in `examples/survival/configs/area_label.json`. See [venue rules](../examples/resident_agent_survival/configuration.md#venue-actions-and-settlement) for eligibility and settlement.

@@ -1,6 +1,6 @@
 # 场景与运行配置
 
-完成[自主社会本体快速开始](../quickstart/residents.md)后，可按本指南设置运行参数、居民角色、场所与地图，并查看常见问题。SDK 签名和协议字段见[具身社会生存](../api/survival.md)。
+完成[居民生存示例快速开始](quick_start.md)后，可按本指南设置运行参数、居民角色、场所与地图，并查看常见问题。SDK 签名和协议字段见[具身社会生存](../../api/survival.md)。
 
 ## 运行脚本与参数
 
@@ -34,6 +34,11 @@ JSON 内的相对路径从**该 JSON 所在目录**开始计算；命令行中�
 ```powershell
 uv run --group survival python examples/survival/scripts/run_survival.py --help
 ```
+
+### 从 IDE 启动
+
+打开 `examples/survival/scripts/run_survival.py`，选择项目的 Python 环境，并将工作目录设为仓库根目录。先完成环境配置和 Python Protobuf 绑定生成，通过 JSON 或 IDE 的环境变量设置模型，并保持 UE 处于 Play。
+无需填写脚本参数：启动器默认读取内置的 `default.json`，选择角色配置中的前三个居民；不足三个时选择全部居民。可选命令行参数遵循上面的配置规则。脚本也支持其他工作目录：默认资源路径相对于源码位置解析，默认输出目录则相对于当前工作目录。
 
 ### 连接 UE 与模型
 
@@ -115,6 +120,10 @@ uv run --group survival python examples/survival/scripts/run_survival.py --confi
 }
 ```
 
+### 对话语言
+
+内置提示词、模型指令、备用回复、居民角色配置和区域描述使用英文。NPC 本地消息路由识别英文问题、请求、确认和问候，无需额外请求模型。UE 返回内容可能包含本地化文本，快照适配器会统一英文字段名和本地化标签。近期 NPC 与 VR 对话会纳入后续生存决策。
+
 ### 配置示例与启动命令
 
 打开仓库已有的 `examples/survival/configs/default.json`，将 `llm` 中的模型名称和地址改为实际值。下面仅展示需要填写的模型连接字段，文件中的其他运行设置保持不变。认证密钥使用环境变量 `SURVIVAL_API_KEY` 提供。
@@ -159,7 +168,7 @@ uv run --group survival python examples/survival/scripts/run_survival.py --confi
 
 只有在 UE 或其他程序负责时钟时才使用 `--no-start-sim-time`。此时跳过启动时的时钟暂停、时间恢复、未完成动作恢复及解除暂停，也跳过退出时的时钟暂停；仍会读取居民快照（启用 `resume` 时）、保存居民状态，动作改为重新规划。该开关不会主动暂停或启动时钟。
 
-运行状态文件不包含完整场所经济状态；城镇状态采集与恢复接口见[仿真状态 API](../api/survival_time.md)。从头运行时选择新的 `output_dir`，避免覆盖旧状态。
+运行状态文件不包含完整场所经济状态；城镇状态采集与恢复接口见[仿真状态 API](../../api/survival_time.md)。从头运行时选择新的 `output_dir`，避免覆盖旧状态。
 
 ## 居民角色配置 {#resident-profiles}
 
@@ -312,7 +321,11 @@ HRI 城镇从 07:00 开始，默认 `TimeScale=1` 且时间运行。半小时工
 时薪 = 基础工资 × (1 + 超出等级 × ProfessionalWageBonusPerLevel)
 ```
 
-配置市场模型的场所可以按岗位工资调整基础工资，专业能力加成上限为 30%。SDK 动作接口见[居民动作](../api/survival_residents.md)，场所观测与运营决策见[功能场所与经济](../api/survival_venues.md)。
+配置市场模型的场所可以按岗位工资调整基础工资，专业能力加成上限为 30%。SDK 动作接口见[居民动作](../../api/survival_residents.md)，场所观测与运营决策见[功能场所与经济](../../api/survival_venues.md)。
+
+## 观察面板资源
+
+观察功能加载 `/Game/UI/WBP_NPC`。请随场景保留其工程资源依赖：`UI/WBP_RadarChart`、`UI/NPCStatBlock`、`UI/radar` 和 `Prefab/plant/Texture/3d66model2019-A026-195-365133_2_2_Tex_Norm`。工程已为该组件启用 UE 的 `ModelViewViewModel` 插件；添加 UI 资源或启用插件后，请重启 UE。
 
 ## 常见问题
 
@@ -327,4 +340,4 @@ HRI 城镇从 07:00 开始，默认 `TimeScale=1` 且时间运行。半小时工
 | 状态未按预期重置 | 使用新的 `output_dir`，同时重置 UE 世界 |
 | 时钟意外恢复运行 | 默认启动会解除暂停，启用状态恢复时还会恢复保存的时间；自行管理时使用 `--no-start-sim-time` |
 
-运行流程见[架构说明](../architecture/human_interaction.md)，可选的提示词修改见[运行基线策略](../tutorial/resident_agents/baseline.md#edit-decision-prompt)，场所运营接口见[场所 API](../api/survival_venues.md)。
+运行流程见[架构说明](../../overview/architecture/human_interaction.md)，可选的提示词修改见[运行基线策略](baseline.md#edit-decision-prompt)，场所运营接口见[场所 API](../../api/survival_venues.md)。

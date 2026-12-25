@@ -1,6 +1,6 @@
 # Run the Baseline Policy
 
-Complete the [quickstart](../../quickstart/residents.md), keep its model environment variables, and leave the UE scene running in Play. Run the commands below from the repository root.
+Complete the [quickstart](quick_start.md), keep its model environment variables, and leave the UE scene running in Play. Run the commands below from the repository root.
 
 ## Start a resident {#prepare-experiment}
 
@@ -30,4 +30,4 @@ Save the file, restart UE Play and Python, and change the output directory in th
 
 Prompts change decision preferences; UE determines service eligibility and settlement. The existing prompt's assumption that rest does not restore scores is a policy assumption. Actual venue rest effects depend on UE settings and natural decay.
 
-See [scene and runtime configuration](../../guides/human_interaction.md) for profiles, venues, and resume options, or the [resident API](../../api/survival_residents.md) for action interfaces.
+See [scene and runtime configuration](configuration.md) for profiles, venues, and resume options, or the [resident API](../../api/survival_residents.md) for action interfaces.

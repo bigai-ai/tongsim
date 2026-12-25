@@ -2,7 +2,7 @@
 
 Python coordinates autonomous social entities through the TongSIM SDK. Unreal Engine owns and advances the shared world, including entity state, functional places, the economy, and the simulation clock.
 
-![Runtime architecture showing action commands, world feedback, VR participation, and the two state restoration paths](../assets/runtime-architecture.svg)
+![Runtime architecture showing action commands, world feedback, VR participation, and the two state restoration paths](../../assets/runtime-architecture.svg)
 
 ## Components and ownership
 
@@ -20,7 +20,11 @@ Python coordinates autonomous social entities through the TongSIM SDK. Unreal En
 
 Model requests run in worker threads. The entities share one TongSIM connection, with gRPC calls scheduled on the SDK's dedicated event loop.
 
-The Python message bus delivers dialogue between entities within a run. VR events travel from Unreal to Python over the simulation interface. A VR dialogue request interrupts autonomous actions, and planning resumes after the request is rejected or the session ends. Unreal settles repayments, and Python records the resulting event.
+The Python message bus delivers dialogue between entities within one process; it does not connect separate Python processes. NPC messages can be processed while moving or working without interrupting physical actions.
+
+VR events travel from Unreal to Python over the simulation interface. A VR dialogue request stops the current physical action and pauses new survival decisions and NPC sends until the request is rejected or the session ends. Loan intent is evaluated for the accepted session that just ended, with available cash checked again before dispatch. Unreal settles repayments; Python records the resulting event without repeating the transfer.
+
+When all residents finish their autonomous action loops, the runner cancels background tasks, unregisters message inboxes, stops physical activity, closes logs, and releases its SDK connection.
 
 ## State ownership and persistence
 
@@ -31,4 +35,4 @@ The Python message bus delivers dialogue between entities within a run. VR event
 | Local run snapshot | The Python runtime restores supported entity values and the clock. Unfinished work and rest can be reissued for their remaining simulation time. |
 | Town checkpoint | An explicit SDK operation samples entity and venue state and restores supported world bindings in a compatible scene. |
 
-[Scene and runtime configuration](../guides/human_interaction.md) · [Simulation state API](../api/survival_time.md) · [Platform data flow](data_flow.md)
+[Scene and runtime configuration](../../examples/resident_agent_survival/configuration.md) · [Simulation state API](../../api/survival_time.md) · [Platform data flow](data_flow.md)

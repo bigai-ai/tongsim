@@ -60,4 +60,4 @@ What the client does:
 
 ## Next steps
 
-Continue with the [resident simulation](residents.md) to start three town residents, switch between them with `[` and `]`, and inspect their conversations in the logs.
+Continue with the [resident simulation](../examples/resident_agent_survival/quick_start.md) to start three town residents, switch between them with `[` and `]`, and inspect their conversations in the logs.

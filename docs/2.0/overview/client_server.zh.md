@@ -60,4 +60,4 @@ Unreal Engine（TongSIM Lite）                Python（tongsim）
 
 ## 下一步
 
-[运行居民仿真](residents.md)，启动三名城镇居民，用 `[` 和 `]` 切换观察对象，在日志中查看对话。
+[运行居民仿真](../examples/resident_agent_survival/quick_start.md)，启动三名城镇居民，用 `[` 和 `]` 切换观察对象，在日志中查看对话。

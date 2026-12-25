@@ -2,7 +2,7 @@
 
 用户通过 VR 以居民身份参与仿真，与自主居民共享同一个持续演化的环境。无论是本地 VR 预览还是多人联机，用户都可以与其他居民交谈，在场所内工作、消费或休息。
 
-先按[快速开始](../../quickstart/residents.md)第 1 步准备场景资源、Python 环境和模型服务。第 2 步改用本页的 VR 启动方式。
+先按[快速开始](quick_start.md)第 1 步准备场景资源、Python 环境和模型服务。第 2 步改用本页的 VR 启动方式。
 
 ## 连接头显 {#connect-the-headset}
 
@@ -33,7 +33,7 @@
 2. 打开该游戏模式的 **Class Defaults**，将 **Default Pawn Class** 设为 `BP_VRCharacter`，编译并保存。
 3. 选择 **Play → VR Preview**。转头并抬起双手，确认视角和角色双手跟随你的动作。
 
-保持场景运行，按[快速开始第 3 步](../../quickstart/residents.md#3)配置模型，启动编号为 1、2、3 的居民。等 Python 终端输出 `started` 后，再靠近一名居民。
+保持场景运行，按[快速开始第 3 步](quick_start.md#3)配置模型，启动编号为 1、2、3 的居民。等 Python 终端输出 `started` 后，再靠近一名居民。
 
 ## 手柄操作 {#controls}
 
@@ -77,7 +77,7 @@ VR 客户端启动 Vosk 后会等待约 10 秒，再尝试连接 `127.0.0.1:8080
 2. 选择 **Work**、**Consume** 或 **Rest**。用摇杆选择持续时间或数量，再用扳机确认。
 3. 查看面板提示。如果请求被拒绝，面板会显示原因。如果请求获批，移动和其他交互将暂停，期间可按 **X** 再次查看结果。动作结束后，面板自动关闭，移动和交互恢复。
 
-各项动作的准入条件、效果和结算规则见[场景与运行配置](../../guides/human_interaction.md#venue-actions-and-settlement)。
+各项动作的准入条件、效果和结算规则见[场景与运行配置](configuration.md#venue-actions-and-settlement)。
 
 体验结束后，先停止 Python 进程，再结束 VR 预览。
 
@@ -99,7 +99,7 @@ $project = (Resolve-Path .\unreal\TongSim_Lite.uproject).Path
 UnrealEditor.exe $project "192.0.2.10:7777?clientmode=vr" -game -vr -clientmode=vr -log
 ```
 
-在服务器日志中找到本次连接的 `[TongSim][HRI] Login:` 记录，确认模式为 `::VR`。在服务器上按[快速开始第 3 步](../../quickstart/residents.md#3)启动居民程序，然后回到客户端，继续尝试[手柄操作](#controls)。
+在服务器日志中找到本次连接的 `[TongSim][HRI] Login:` 记录，确认模式为 `::VR`。在服务器上按[快速开始第 3 步](quick_start.md#3)启动居民程序，然后回到客户端，继续尝试[手柄操作](#controls)。
 
 ## 故障排查 {#troubleshooting}
 

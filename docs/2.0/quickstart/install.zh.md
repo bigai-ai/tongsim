@@ -1,6 +1,6 @@
 # 安装
 
-准备 TongSIM 源码及与目标版本配套的 Unreal 资产。获取源码前请安装 Git，并准备 Python 3.12 或更新版本用于资源下载。
+准备 TongSIM 源码及与目标版本配套的 Unreal 资产。获取源码前请安装 Git，并准备 Python `>=3.12,<3.14` 用于资源下载。
 
 ## :material-download: 获取代码（Git）
 
@@ -14,7 +14,7 @@ cd tongsim
 `unreal/Content` 不在 Git 仓库中。
 
 !!! info "资产更新预告 — Coming soon"
-    TongSIM 2.0 地图等相关资产正在优化中，后续将上传更新至 Hugging Face。资源就绪后，将在此同步下载链接与说明。城镇、居民与 VR 示例需要配套的 Content 资源包。
+    TongSIM 2.0 地图及相关资产正在优化中，后续将在 Hugging Face 发布。资源就绪后，将在此补充下载说明。运行 `resident_agent_survival` 示例前，请在资源发布后下载并将其放入 `unreal/Content/`。
 
 Hugging Face：[Unreal Content 数据集](https://huggingface.co/datasets/bigai/tongsim-unreal-content)。请等待 TongSIM 2.0 资产更新及下载说明发布后，再执行以下下载命令：
 

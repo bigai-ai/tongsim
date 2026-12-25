@@ -14,7 +14,7 @@ This guide covers a practical workflow for bringing assets into **TongSIM Lite**
 TongSIM Lite does not store `unreal/Content/` in Git.
 
 !!! info "Assets — Coming soon"
-    TongSIM 2.0 maps and related assets are being optimized and will be uploaded to Hugging Face. Download instructions will be updated when they are ready. See [Installation](../quickstart/install.md) for asset release status; use the download methods below only after the matching Content bundle is released.
+    TongSIM 2.0 maps and related assets are being optimized and will be released on Hugging Face. Download instructions will be added here when the assets are available. To run the `resident_agent_survival` example, download these assets once available and place them in `unreal/Content/`. See [Installation](../quickstart/install.md) for asset release status; use the download methods below only after the assets are released.
 
 - :simple-huggingface: [Unreal Content dataset](https://huggingface.co/datasets/bigai/tongsim-unreal-content) (TongSIM 2.0 asset update coming soon).
 

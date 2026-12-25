@@ -1,6 +1,6 @@
 # Scene and Runtime Configuration
 
-After [running the autonomous social entities](../quickstart/residents.md), use this guide to configure runtime options, resident profiles, venues, and maps, and troubleshoot common problems. For SDK signatures and protocol fields, see [Embodied Social Simulation](../api/survival.md).
+After [running the autonomous social entities](quick_start.md), use this guide to configure runtime options, resident profiles, venues, and maps, and troubleshoot common problems. For SDK signatures and protocol fields, see [Embodied Social Simulation](../../api/survival.md).
 
 ## Run script and options
 
@@ -34,6 +34,19 @@ Inspect CLI options without connecting to UE or a model:
 ```powershell
 uv run --group survival python examples/survival/scripts/run_survival.py --help
 ```
+
+### Launch from an IDE
+
+Open `examples/survival/scripts/run_survival.py`, select the project's Python
+environment, and set the working directory to the repository root. Complete
+environment setup and Python Protobuf generation first, configure the model
+through JSON or the IDE's environment variables, and keep UE in Play.
+No script arguments are required: the launcher reads the bundled `default.json`
+and selects the first three profiles, or all profiles if fewer than three exist.
+Optional CLI arguments use the same configuration rules described above. The
+script also works from another working directory; default resources resolve
+from its source location, while the default output directory follows the
+working directory.
 
 ### Connect to UE and a model
 
@@ -115,6 +128,15 @@ For example, this fragment retains 20 action records and 60 dialogue records for
 }
 ```
 
+### Dialogue language
+
+The bundled prompts, model instructions, fallback replies, resident profiles,
+and area descriptions use English. Local NPC routing recognizes English
+questions, requests, acknowledgments, and greetings without an extra model
+request. UE responses may contain localized text; the snapshot adapter
+normalizes English field names and localized labels. Recent NPC and VR dialogue
+is included in subsequent survival decisions.
+
 ### Example configuration and launch command
 
 Open the bundled `examples/survival/configs/default.json` and set the actual model name and URL under `llm`. The fragment below shows just the model connection fields to fill in; keep the file's other runtime settings. Supply credentials through `SURVIVAL_API_KEY`.
@@ -159,7 +181,7 @@ By default, this runner manages the clock: pause at startup, restore saved time 
 
 Use `--no-start-sim-time` only when UE or another controller manages the clock. It skips startup clock pause, saved-time restoration, unfinished-action restoration, and unpause, and also skips shutdown clock pause. Resident snapshots are still loaded when resuming and saved during the run, while actions return to planning. The switch does not itself pause or start the clock.
 
-The runtime state file does not include the full venue economy. See the [simulation state API](../api/survival_time.md) for town state capture and restoration. Use a new `output_dir` for a fresh run to preserve the previous snapshot.
+The runtime state file does not include the full venue economy. See the [simulation state API](../../api/survival_time.md) for town state capture and restoration. Use a new `output_dir` for a fresh run to preserve the previous snapshot.
 
 ## Resident profiles {#resident-profiles}
 
@@ -253,7 +275,7 @@ Actual services, prices, benefits, and settlement depend on UE venue and economy
 
 Venues check the resident's state and current venue conditions when an action is requested. A successful request starts the action. The simulation clock drives its duration and the economy applies its effects.
 
-![Venue action requests and settlement for work, consumption and rest.](../assets/vr/venues-en.svg)
+![Venue action requests and settlement for work, consumption and rest.](../../assets/vr/venues-en.svg)
 
 | Action | Conditions and effects |
 | --- | --- |
@@ -277,7 +299,15 @@ surplus = max(0, professional ability - required professional ability)
 hourly pay = base wage × (1 + surplus × ProfessionalWageBonusPerLevel)
 ```
 
-For a venue with a market profile, a configured role wage can adjust the base wage. The professional ability bonus is capped at 30%. For the SDK action interface, see [resident actions](../api/survival_residents.md). For venue observations and operating decisions, see [functional places and economy](../api/survival_venues.md).
+For a venue with a market profile, a configured role wage can adjust the base wage. The professional ability bonus is capped at 30%. For the SDK action interface, see [resident actions](../../api/survival_residents.md). For venue observations and operating decisions, see [functional places and economy](../../api/survival_venues.md).
+
+## Observation panel assets
+
+The observation code loads `/Game/UI/WBP_NPC`. Keep its project-content
+dependencies with the scene: `UI/WBP_RadarChart`, `UI/NPCStatBlock`, `UI/radar`,
+and `Prefab/plant/Texture/3d66model2019-A026-195-365133_2_2_Tex_Norm`.
+The project enables UE's `ModelViewViewModel` plugin for this widget.
+Restart UE after adding the UI assets or enabling the plugin.
 
 ## Troubleshooting
 
@@ -292,4 +322,4 @@ For a venue with a market profile, a configured role wage can adjust the base wa
 | State does not reset as expected | Use a new `output_dir` and reset the UE world |
 | Clock unexpectedly resumes | Startup normally unpauses the clock and restores saved time only with resume enabled; use `--no-start-sim-time` when managing it yourself |
 
-See [architecture](../architecture/human_interaction.md) for runtime responsibilities, [the baseline policy](../tutorial/resident_agents/baseline.md#edit-decision-prompt) for optional prompt edits, and [venue APIs](../api/survival_venues.md) for operating controls.
+See [architecture](../../overview/architecture/human_interaction.md) for runtime responsibilities, [the baseline policy](baseline.md#edit-decision-prompt) for optional prompt edits, and [venue APIs](../../api/survival_venues.md) for operating controls.

@@ -19,14 +19,14 @@ This guide helps you set up **TongSIM Lite** locally and verify that the **Unrea
     - Visual Studio `2022` with workloads:
         - **Desktop development with C++**
         - **Game development with C++**
-    - Python `>= 3.12`
+    - Python `>=3.12,<3.14`
     - Git
     - (Optional) NVIDIA driver / CUDA (only if your workflow requires it)
 
 === ":material-linux: Ubuntu 22.04"
 
     - Unreal Engine `5.6` (Linux setup varies; follow Epic’s official guidance)
-    - Python `>= 3.12`
+    - Python `>=3.12,<3.14`
     - Git
 
 !!! warning ":material-alert: Path naming"
@@ -84,7 +84,7 @@ After extraction, ensure these folders exist:
 ## :material-monitor: Build & run the Unreal project
 
 !!! info "Assets — Coming soon"
-    TongSIM 2.0 maps and related assets are being optimized and will be uploaded to Hugging Face. You can prepare the development environment now; running the supplied scenes requires the matching Content bundle after release.
+    TongSIM 2.0 maps and related assets are being optimized and will be released on Hugging Face. Download instructions will be added here when the assets are available. To run the `resident_agent_survival` example, download these assets once available and place them in `unreal/Content/`. You can prepare the development environment now.
 
 1. Open `unreal/TongSim_Lite.uproject` in **Unreal Engine 5.6**.
 2. If prompted, let Unreal **generate project files** and **compile modules**.
@@ -105,9 +105,11 @@ After extraction, ensure these folders exist:
 
 ---
 
-For the embodied social simulation example, see [Start the simulation scene](residents.md#2-start-the-town) for the HRI map, GameMode, and desktop observation setup.
+For the embodied social simulation example, see [Start the simulation scene](../examples/resident_agent_survival/quick_start.md#2-start-the-town) for the HRI map, GameMode, and desktop observation setup.
 
 ## :material-language-python: Set up the Python SDK
+
+Run the following commands from the repository root. The SDK uses locally generated Python Protobuf bindings in `src/tongsim_lite_protobuf/`. After first checking out the source, generate these bindings before importing the SDK or running an example; editable installation alone does not generate them.
 
 === ":material-flash: Option A: uv (recommended)"
 
@@ -140,13 +142,13 @@ For the embodied social simulation example, see [Start the simulation scene](res
     ```
 
 !!! note ":material-information-outline: Python version"
-    TongSIM Lite requires Python `>= 3.12` (see `pyproject.toml`).
+    TongSIM Lite requires Python `>=3.12,<3.14` (see `pyproject.toml`).
 
 ---
 
-## :material-file-code-outline: (Optional) Regenerate protobuf stubs
+## :material-file-code-outline: Regenerate protobuf stubs
 
-Only needed when `.proto` files change or generated files are missing.
+The setup commands above perform the required first-time generation. Run the same script again whenever `.proto` files change or generated files are missing:
 
 ```powershell
 uv run python scripts/generate_pb2.py
@@ -190,4 +192,4 @@ If it prints `connected <id>`, the connection is working.
 
 ---
 
-**Next:** [First Simulation](first_simulation.md) · [How TongSIM Works](client_server.md)
+**Next:** [First Simulation](first_simulation.md) · [How TongSIM Works](../overview/client_server.md)

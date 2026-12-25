@@ -1,4 +1,4 @@
-[![Python Version](https://img.shields.io/badge/Python-3.12+-blue.svg)](https://www.python.org/)
+[![Python Version](https://img.shields.io/badge/Python-%3E%3D3.12%2C%3C3.14-blue.svg)](https://www.python.org/)
 [![PyTorch Version](https://img.shields.io/badge/PyTorch-2.8+-ee4c2c.svg)](https://pytorch.org/)
 <!-- [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.txt) -->
 

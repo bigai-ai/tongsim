@@ -75,4 +75,4 @@ TongSIM Lite 使用 UE 的 **FGuid** 来标识 `Actor`，并序列化到 `Object
 - 了解一次调用如何贯穿全链路：[数据流与同步](data_flow.md)
 - 深入 UE 侧实现：[Unreal 服务端](server.md)
 - 深入 SDK 侧实现：[Python 客户端](client.md)
-- 查看可用接口：[API 文档](../api/index.md)
+- 查看可用接口：[API 文档](../../api/index.md)
